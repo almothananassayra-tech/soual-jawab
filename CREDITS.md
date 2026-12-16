@@ -72,3 +72,7 @@ Melodies and instruments were rendered with the TimGM6mb soundfont (Tim Brechbil
 | uz/uz_UZ/cv30fd02/medium | CC0 1.0 |
 | vi/vi_VN/vais1000/medium | https://creativecommons.org/licenses/by/4.0/ |
 | zh/zh_CN/chaowen/medium | CC0 |
+
+## Film clips
+- مشاهد أفلام: official trailers streamed from YouTube's own embedded player. No files are stored here.
+- سينما زمان: short moments streamed from Wikimedia Commons, where the files are marked public domain in the United States: The Kid, The Gold Rush, The Circus, The General, The Cameraman, Le Voyage dans la lune, Nosferatu, Night of the Living Dead, Charade, His Girl Friday.

@@ -1,5 +1,0 @@
-<!DOCTYPE html><meta charset=utf8><meta name=robots content=noindex><style>body{margin:0;background:#222;color:#fff;font:12px Arial;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}iframe,video{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}</style><script>
-const q=new URLSearchParams(location.search);
-for(const x of (q.get('y')||'').split(',').filter(Boolean)){const [i,s]=x.split(':');document.write('<div>'+i+' @'+s+'<iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(i)+'?autoplay=1&mute=1&controls=0&start='+(+s)+'"></iframe></div>')}
-for(const x of (q.get('w')||'').split(',').filter(Boolean)){const [i,s]=x.split('~');document.write('<div>'+s+'<video muted autoplay playsinline src="https://upload.wikimedia.org/wikipedia/commons/transcoded/'+i.split('/').map(encodeURIComponent).join('/')+'/'+encodeURIComponent(i.split('/')[2])+'.480p.vp9.webm#t='+(+s)+'"></video></div>')}
-</script>

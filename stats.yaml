@@ -1,0 +1,23 @@
+databases:
+  - name: soual-jawab-db
+    plan: free
+    region: frankfurt
+services:
+  - type: web
+    name: soual-jawab-stats
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: stats
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: soual-jawab-db
+          property: connectionString
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: ALLOW_ORIGIN
+        value: https://soual-jawab.onrender.com

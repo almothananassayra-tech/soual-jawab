@@ -1,0 +1,1 @@
+{"name":"soual-jawab-stats","version":"1.0.0","private":true,"engines":{"node":">=20"},"scripts":{"start":"node server.js"},"dependencies":{"pg":"^8.13.0"}}
