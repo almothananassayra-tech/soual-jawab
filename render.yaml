@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: soual-jawab
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /media/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
