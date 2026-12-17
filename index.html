@@ -365,6 +365,8 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--pale);border:1px
 .pic{max-height:38dvh!important;max-width:min(100%,680px);border-radius:16px;background:var(--pale);min-height:90px}.lead .pic{max-height:48dvh!important}.ansv .pic{max-height:34dvh!important}.picBy{font-size:12px;opacity:.75;color:inherit}.spellBox{font:800 clamp(34px,6vw,84px)/1.2 Arial;color:var(--strong);min-height:1.3em}.privacy{font-size:13px;opacity:.75;margin-top:14px}
 .player{display:flex;align-items:center;gap:18px;width:min(100%,600px);margin:auto;padding:16px 20px;border-radius:26px;background:var(--lilac);color:var(--strong)}.plBtn{flex:none;width:84px;height:84px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;border:0;padding:0;box-shadow:0 4px 0 rgba(0,0,0,.18)}.plMid{flex:1;min-width:0}.plMid input{width:100%;margin:0;padding:0;height:30px;accent-color:var(--accent);background:none;border:0}.plRow{display:flex;justify-content:space-between;align-items:flex-end;font:700 17px Arial;font-variant-numeric:tabular-nums;height:34px}.player .eq{height:30px;gap:5px}.player .eq i{width:7px}.spin{width:34px;height:34px;border-radius:50%;border:5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
 .midPlay{display:flex;flex-direction:column;align-items:center;gap:10px;margin:auto;background:none;border:0;color:var(--strong);box-shadow:none;padding:6px}.midPlay span{width:118px;height:118px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.18)}.midPlay b{font-size:20px}.arena .inside:has(#cv) .midPlay{flex-direction:row}.arena .inside:has(#cv) .midPlay span{width:52px;height:52px}.arena .inside:has(#cv) .midPlay svg{width:26px;height:26px}.spellRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}.spellRow span{background:var(--pale);border-radius:12px;padding:6px 14px;font-weight:800;font-size:22px}.srcs{margin-top:14px;font-size:14px}.srcs a{color:inherit}.ansv .plBtn{width:60px;height:60px}.ansv .player{padding:10px 16px}@media(max-width:600px){.plBtn{width:66px;height:66px}.player{gap:12px;padding:12px 14px}.midPlay span{width:96px;height:96px}}
+.player.ask .plBtn,.midPlay[data-go=vstart] span{animation:askp 1.3s ease-out infinite}@keyframes askp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 24px transparent}}@media(prefers-reduced-motion:reduce){.player.ask .plBtn,.midPlay[data-go=vstart] span{animation:none}}
+.plBtn:hover,.plBtn:active,.plBtn:focus{background:var(--accent)!important;color:#fff!important}.midPlay:hover,.midPlay:active{background:none!important;color:var(--strong)!important}
 
 </style></head><body><div class="wrap"><header class="bar" id="bar"></header><main id="main"></main></div><dialog id="pop"></dialog><div id="toast" role="status" class="hide"></div>
 <script>
@@ -1868,11 +1870,12 @@ const XC=[
 {id:'mak',n:'كلمات معكوسة',c:'#ffd9ef',s:'av',tag:'صوت',d:'تسمعون حروف كلمة أو كلمتين من الآخر إلى الأول. ما الكلمة؟',make:()=>REVW.split('---').flatMap((b,t)=>b.trim().split(/\s+/).map(w=>{let a=w.replace('_',' ');return{p:[200,400,600][t],q:LANG.jo?(a.includes(' ')?'اسمعوا الحروف من الآخر للأول. شو الكلمتين؟':'اسمعوا الحروف من الآخر للأول. شو الكلمة؟'):(a.includes(' ')?'استمعوا إلى الحروف من الآخر إلى الأول. ما الكلمتان؟':'استمعوا إلى الحروف من الآخر إلى الأول. ما الكلمة؟'),a,clip:{k:'spell',w:a}}}))}
 ];
 for(const c of XC){CAT[c.id]=c;if(c.s==='av')CATS.splice(CATS.findIndex(x=>x.id==='old')+1,0,c);else{let i=CATS.findLastIndex(x=>x.s===c.s);CATS.splice(i+1,0,c)}}
-/* تسجيلات الحروف من ويكيميديا كومنز (Lingua Libre) */
-const LV={n:['13955 (ara)','AlNatiq'],m:['55633582 (ajp)','Muhammad (AdrianAbdulBaha)'],a:['55633582 (ajp)','AdrianAbdulBaha'],h:['13955 (ara)','Nehaoua'],r:['13955 (ara)','Rashed Aljahdali']};
-const LREC={ب:['m','ب'],و:['a','و'],د:['h','د'],ز:['r','ز'],ظ:['r','ظ'],ء:['r','همزة'],ة:['n','ت'],أ:['n','ا'],إ:['n','ا'],آ:['n','ا'],ى:['n','ا'],ئ:['n','ي'],ؤ:['a','و']};
-const LHASH={"ا": "a/a7", "ب": "0/0e", "ت": "e/eb", "ث": "b/b0", "ج": "b/bf", "ح": "6/6d", "خ": "1/1f", "د": "9/99", "ذ": "e/e6", "ر": "2/29", "ز": "1/15", "س": "1/1e", "ش": "4/49", "ص": "9/92", "ض": "9/95", "ط": "f/fb", "ظ": "6/6a", "ع": "4/4d", "غ": "6/62", "ف": "e/e2", "ق": "a/ab", "ك": "4/40", "ل": "5/58", "م": "4/46", "ن": "d/d4", "ه": "0/09", "و": "9/9b", "ي": "8/84", "ء": "7/70", "ة": "e/eb", "أ": "a/a7", "إ": "a/a7", "آ": "a/a7", "ى": "a/a7", "ئ": "8/84", "ؤ": "9/9b"};
-const recUrl=ch=>{let [v,f]=LREC[ch]||['n',ch],n='LL-Q'+LV[v][0]+'-'+LV[v][1]+'-'+f+'.wav',k=n.replace(/ /g,'_'),e=encodeURIComponent(k);return'https://upload.wikimedia.org/wikipedia/commons/transcoded/'+LHASH[ch]+'/'+e+'/'+e+'.mp3'};
+/* الحروف كلها من تسجيل واحد بصوت واحد: «حروف الأبجدية العربية» لـ Ibraheem alex على ويكيميديا كومنز. لكل حرف بدايته ونهايته بالثواني */
+const ABCF=encodeURIComponent('حروف_الأبجدية_العربية_Arabic_alphabet.ogg'),ABCU='https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8d/'+ABCF+'/'+ABCF+'.mp3';
+const ABC={ا:[.37,.98],ب:[1.82,2.36],ت:[3.36,3.88],ث:[4.96,5.6],ج:[6.69,7.42],ح:[8.33,9.07],خ:[9.97,10.68],د:[11.74,12.38],ذ:[13.31,14.06],ر:[15.26,16],ز:[17.21,17.96],س:[18.74,19.66],ش:[20.44,21.31],ص:[22.22,22.98],ض:[24.08,24.82],ط:[25.97,26.53],ظ:[27.53,28.36],ع:[29.31,30.1],غ:[31.06,31.85],ف:[32.77,33.58],ق:[34.8,35.72],ك:[36.41,37.37],ل:[38.02,38.77],م:[39.63,40.45],ن:[41.39,42.18],ه:[43.18,43.9],و:[44.96,45.75],ي:[46.72,47.32]};
+const ABCX={أ:'ا',إ:'ا',آ:'ا',ة:'ت',ى:'ا',ئ:'ي',ؤ:'و'};
+let abcP=null;const abc=()=>abcP||(abcP=grab(ABCU).catch(e=>{abcP=null;throw e}));
+const letterOf=(b,ch)=>{let [s,t]=ABC[ABCX[ch]||ch],r=b.sampleRate,d=b.getChannelData(0).slice(Math.floor((s-.05)*r),Math.floor(t*r));return{sampleRate:r,length:d.length,duration:d.length/r,getChannelData:()=>d}};
 let spT=0;function hush(){clearTimeout(spT)}
 const spelled=w=>[...w].reverse().map(c=>c===' '?'—':HRF[c].replace(/[\u064B-\u0652]/g,''));
 function spellCards(w,fin){hush();let me=R,L=spelled(w),n=0,step=()=>{if(R!==me||!me.clip)return;let b=$('mediaBox');if(n>=L.length){if(b)b.innerHTML='';return fin()}if(b)b.innerHTML='<div class="spellBox">'+L[n]+'</div>';n++;spT=setTimeout(step,1250)};step()}
@@ -1911,7 +1914,7 @@ ppl:`<path d="M58 34h24l6 50 22 66H84q0-24-14-24t-14 24H30l22-66Z" fill="#fff"/>
 });
 
 /* مصادر الصور والأصوات في مكان واحد بدل كل سؤال */
-help=(f=>function(){f();let L=Object.entries(WP).map(([t,x])=>'<a target="_blank" rel="noopener" href="'+esc(x.by)+'">'+esc(t.replace(/^en:/,''))+'</a>');$('pop').querySelector('.steps')?.parentElement.insertAdjacentHTML('beforeend','<details class="srcs"><summary>مصادر الصور والأصوات</summary><p>الصور من ويكيبيديا، ولكل صورة صفحة فيها اسم صاحبها ورخصتها.'+(L.length?' صور هذه اللعبة: '+L.join('، '):' تظهر روابط صور لعبتكم هنا بعد أن تبدأ.')+'</p><p>تسجيلات الحروف من ويكيميديا كومنز (Lingua Libre): AlNatiq (CC0)، AdrianAbdulBaha وNehaoua (CC BY-SA 4.0)، Rashed Aljahdali (CC BY 4.0).</p></details>')})(help);
+help=(f=>function(){f();let L=Object.entries(WP).map(([t,x])=>'<a target="_blank" rel="noopener" href="'+esc(x.by)+'">'+esc(t.replace(/^en:/,''))+'</a>');$('pop').querySelector('.steps')?.parentElement.insertAdjacentHTML('beforeend','<details class="srcs"><summary>مصادر الصور والأصوات</summary><p>الصور من ويكيبيديا، ولكل صورة صفحة فيها اسم صاحبها ورخصتها.'+(L.length?' صور هذه اللعبة: '+L.join('، '):' تظهر روابط صور لعبتكم هنا بعد أن تبدأ.')+'</p><p>تسجيل الحروف: «حروف الأبجدية العربية» بصوت Ibraheem alex، ويكيميديا كومنز، رخصة GFDL.</p></details>')})(help);
 
 const spellHelp=it=>'<div class="spellHelp">'+(it.a.includes('ة')?'<p class="cue">'+DL('التاء هنا تاء مربوطة.','التاء هون تاء مربوطة.')+'</p>':'')+(R.spell?'<div class="spellRow">'+spelled(it.a).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+(R.clip?'':btn('spHelp',R.spell?'أخفوا الحروف':'أظهروا الحروف مكتوبة','link','eye'))+'</div>';
 /* ---------- مشغّل الصوت: لكل سؤال صوت فقط ---------- */
@@ -1932,7 +1935,7 @@ async function joinClips(bufs,o={}){
 }
 function audMake(it){
  let k=it.clip,M=it.media;
- if(k?.k==='spell')return Promise.all([...k.w].reverse().map(c=>c===' '?.55:grab(recUrl(c)))).then(b=>joinClips(b,{trim:true,gap:.42})).then(url=>({url}));
+ if(k?.k==='spell')return abc().then(b=>joinClips([...k.w].reverse().map(c=>c===' '?.6:letterOf(b,c)),{gap:.4})).then(url=>({url}));
  if(k?.k==='buf')return Promise.all(k.srcs.map(grab)).then(b=>joinClips(b,k)).then(url=>({url}));
  if(k?.k==='file')return Promise.resolve({url:k.src});
  if(k?.au)return renderG(k.dur+.3,c=>{let m=c.createGain();m.gain.value=.8;m.connect(c.destination);k.au(c,m,.06)}).then(b=>({url:wavUrl(b)}));
@@ -1945,7 +1948,7 @@ const plSpan=()=>{let a=PL?.from||0,z=PL?.to&&AUD.duration?Math.min(PL.to,AUD.du
 function plUi(){
  let el=$('pl');if(!el||!PL)return;let on=PL.url&&!AUD.paused&&!AUD.ended,[a,z]=plSpan(),t=PL.url?Math.max(0,AUD.currentTime-a):0,len=PL.url?z-a:0,b=$('plBtn'),want=PL.url?(on?'pause':'play'):'wait';
  if(b.dataset.s!==want){b.dataset.s=want;b.innerHTML=want==='wait'?'<span class="spin"></span>':icon(want,40);b.setAttribute('aria-label',on?'إيقاف الصوت':'تشغيل الصوت')}
- el.classList.toggle('on',!!on);if(!PL.drag)$('plBar').value=len?1000*t/len:0;$('plNow').textContent=mmss(Math.min(t,len||t));$('plLen').textContent=mmss(len);
+ el.classList.toggle('on',!!on);el.classList.toggle('ask',!!(R?.clip&&PL.url&&!on&&!t));if(!PL.drag)$('plBar').value=len?1000*t/len:0;$('plNow').textContent=mmss(Math.min(t,len||t));$('plLen').textContent=mmss(len);
  let m=$('plMsg');m.hidden=!PL.msg;m.textContent=PL.msg||''
 }
 function audStop(){AUD.pause();if(PL)PL.tk=0}
@@ -1961,19 +1964,19 @@ async function audPlay(){
  if(!PL?.url)return;if(PL.over||AUD.ended){PL.over=false;AUD.currentTime=PL.from||0}PL.msg='';
  try{await AUD.play()}catch(e){if(e?.name==='AbortError')return;if(e?.name==='NotAllowedError')PL.msg=DL('اضغطوا زر التشغيل لسماع المقطع.','اكبسوا زر التشغيل لتسمعوا المقطع.');else throw e}plUi()
 }
-/* أول تشغيل: لا يبدأ الوقت إلا بعد أن ينتهي المقطع */
+/* التشغيل يدوي دائمًا: نجهّز الصوت وننتظر ضغطة الزر، ولا يبدأ الوقت إلا بعد أن ينتهي المقطع */
 function startAud(make,after){
  let me=R,it=R.it;stopClock();R.clip=true;AUD.pause();PL=PL?.it===it?PL:null;
- if(!audOpen){audOpen=true;AUD.src=SIL;AUD.play().catch(()=>{});if(PL)PL=null}
  let fin=()=>{if(R!==me||!R.clip||R.phase!=='q')return;R.clip=false;show();plUi();if(after)after();if($('pop').open){let f=afterModal;afterModal=()=>{if(f)f();if(R===me&&R.phase==='q'&&!R.run&&!R.out)goClock()}}else goClock()};
- let job=audLoad(it,make);PL.done=fin;PL.over=false;show();plUi();
- job.then(()=>{if(R!==me||!R.clip)return;AUD.currentTime=PL.from||0;PL.done=fin;return audPlay()}).catch(e=>{if(e==='stale'||R!==me||!R.clip)return;PL=null;
+ let job=audLoad(it,make),ask=DL('اضغطوا زر التشغيل. يبدأ الوقت بعد انتهاء المقطع.','اكبسوا زر التشغيل. الوقت ببلّش بعد ما يخلص المقطع.');PL.done=fin;PL.over=false;PL.msg=ask;show();plUi();
+ job.then(()=>{if(R!==me||!R.clip)return;AUD.currentTime=PL.from||0;PL.done=fin;if(PL.want)return audPlay();plUi()}).catch(e=>{if(e==='stale'||R!==me||!R.clip)return;PL=null;
   if(it.clip?.k==='spell'){$('pl')?.remove();$('plMsg')?.remove();return spellCards(it.clip.w,fin)}
   toast('تعذّر تشغيل المقطع الآن. جرّبوا سؤالًا آخر.',4500);R.noAud=true;fin()})
 }
 function plPlay(){
  if(!R)return;if(PL?.it===R.it&&PL.url){if(AUD.paused||AUD.ended)audPlay().catch(()=>toast('تعذّر تشغيل المقطع الآن.'));else AUD.pause();return plUi()}
- if(R.clip)return;audLoad(R.it,R.bank).then(audPlay).catch(e=>{if(e!=='stale')toast('تعذّر تشغيل المقطع الآن.')})
+ if(R.clip){if(PL){PL.want=true;PL.msg=DL('جارٍ تجهيز الصوت...','عم نجهّز الصوت...');if(!audOpen){audOpen=true;AUD.src=SIL;AUD.play().catch(()=>{})}plUi()}return}
+ audLoad(R.it,R.bank).then(audPlay).catch(e=>{if(e!=='stale')toast('تعذّر تشغيل المقطع الآن.')})
 }
 document.addEventListener('input',e=>{if(e.target.id!=='plBar'||!PL?.url)return;let[a,z]=plSpan();PL.over=false;AUD.currentTime=a+(z-a)*e.target.value/1000;plUi()});
 document.addEventListener('pointerdown',e=>{if(e.target.id==='plBar'&&PL)PL.drag=true});document.addEventListener('pointerup',()=>{if(PL)PL.drag=false});
@@ -2225,10 +2228,10 @@ function qBody(){
  if(it.flag)h+=flagSvg(it.flag);
  if(it.rebus)h+=rebusHtml(it);
  if(it.letters)h+='<div class="letters">'+it.letters.map(x=>'<span>'+x+'</span>').join('')+'</div>';
- if(it.clip?.k==='cv')h+=CV+(!it.clip.live&&!R.clip?againBtn():'');
+ if(R.wait)h+=midBtn('vstart',DL('شغّلوا المقطع','شغّلوا المقطع'));else if(it.clip?.k==='cv')h+=CV+(!it.clip.live&&!R.clip?againBtn():'');
  if(it.media?.k==='image')h+='<img src="'+urlOf(it)+'" alt="صورة السؤال">';
  if(aud(it)||R.bank)h+=playerHtml()+(it.clip?.k==='spell'?spellHelp(it):'');
- if(far(it)&&!R.clip)h+=reel();else if(vidQ(it))h+='<video id="media" class="mineV'+(hideV(it)?' off':'')+'" playsinline src="'+urlOf(it)+'"></video>';
+ if(R.wait);else if(far(it)&&!R.clip)h+=reel();else if(vidQ(it))h+='<video id="media" class="mineV'+(hideV(it)?' off':'')+'" playsinline src="'+urlOf(it)+'"></video>';
  if(it.emoji)h+='<div class="emoji" dir="ltr">'+it.emoji+'</div>';
  if(it.picQ)h+=picTag(it);
  if(R.no===4||R.no===32)h+='<div class="extra">'+(R.no===4?'الأولى &nbsp;•&nbsp; الثانية &nbsp;•&nbsp; الثالثة':'يمين الشاشة &nbsp;•&nbsp; يسار الشاشة')+'</div>';
@@ -2285,8 +2288,11 @@ function playMedia(done){
  if(m.readyState)m.currentTime=A;else if(A)m.onloadedmetadata=()=>m.currentTime=A;
  if(Z)m.ontimeupdate=()=>{if(m.currentTime>=Z){m.pause();go()}};m.onended=go;m.onerror=()=>{toast(''+DL('تعذّر تشغيل المقطع على هذا الجهاز.','المقطع ما اشتغل على هالجهاز.')+'');go()};m.play().catch(()=>{if(R===me&&!one){clearTimeout(clipEnd);$('midP')?.remove();m.insertAdjacentHTML('afterend','<div id="midP">'+midBtn('vplay',DL('شغّلوا المقطع','شغّلوا المقطع'))+'</div>')}})
 }
-function startClip(){
+/* الفيديو أيضًا لا يبدأ إلا بضغطة */
+function askPlay(){stopClock();R.clip=R.wait=true;show();let u=vidQ(R.it)&&urlOf(R.it);if(u){let v=document.createElement('video');v.preload='auto';v.src=u+(R.it.media.from?'#t='+R.it.media.from:'')}}
+function startClip(now){
  if(aud(R.it)||R.bank)return startAud(R.bank);
+ if(!now)return askPlay();
  stopClock();R.clip=true;show();
  playMedia(()=>{if(R.phase!=='q')return;R.clip=false;show();if($('pop').open){let f=afterModal;afterModal=()=>{if(f)f();if(R&&R.phase==='q'&&!R.run&&!R.out)goClock()}}else goClock()})
 }
@@ -2305,8 +2311,9 @@ function memory(i){
  hold=setInterval(()=>{if(--sec>0)$('cnt').textContent=sec;else{clearInterval(hold);hold=0;next()}},1000)
 }
 function runMedia(next){let m=$('media'),done=false,go=()=>{if(!done){done=true;next()}};m.onended=go;m.onerror=()=>{toast('تعذّر تشغيل المقطع.');go()};m.play().catch(()=>{toast('تعذّر تشغيل المقطع تلقائيًا.');go()})}
-function playClip(){
+function playClip(now){
  let o=R.o,me=R,id=o.mediaIds[0],v=o.stimulus==='video';stopClock();if(!v){R.bank=async()=>({url:media[id]});return startAud(R.bank)}
+ if(!now)return askPlay();
  $('mediaBox').innerHTML=(v?'<video id="media" playsinline muted':'<div class="listen">'+icon('sound',40)+'<b>'+DL('استمعوا','اسمعوا')+'</b></div><audio id="media"')+' src="'+media[id]+'"></'+(v?'video':'audio')+'>';
  R.clip=true;runMedia(()=>{if(R!==me||R.phase!=='q')return;R.clip=false;$('mediaBox').innerHTML='';goClock()})
 }
@@ -2328,7 +2335,7 @@ document.addEventListener('click',e=>{let el=e.target.closest('.orderItem[data-i
 /* ---------- الإجابة ثم: أي فريق جاوب صح؟ ---------- */
 const okOrder=t=>R.seq[t].every((n,i)=>n===i);
 function answer(){
- stopClock();stopAll();R.clip=false;R.replaying=false;R.phase='a';let {it,o}=R,h='';
+ stopClock();stopAll();R.clip=R.wait=false;R.replaying=false;R.phase='a';let {it,o}=R,h='';
  if(R.order)h=big('الترتيب الصحيح')+'<div class="sortGrid correct">'+R.order.map((x,i)=>'<div class="orderItem"><span class="ordinal">'+(i+1)+'</span><b>'+x+'</b>'+icon('check')+'</div>').join('')+'</div>'+(it.note?cu(it.note):'')+'<div class="lockrow">'+[0,1].map(t=>'<div>'+nm(t)+'<strong class="'+(okOrder(t)?'yes':'no')+'">'+(okOrder(t)?'ترتيب صحيح':'غير صحيح')+'</strong></div>').join('')+'</div>';
  else{
   h=cu(esc(it.q.split('\n')[0]))+(it.flag?flagSvg(it.flag):'')+(it.emoji?'<div class="emoji" dir="ltr">'+it.emoji+'</div>':'')+(it.rebus?rebusHtml(it):'')+(it.clip?.k==='cv'?CV:aud(it)?playerHtml():it.media?.k==='image'?'<img src="'+urlOf(it)+'" alt="">':it.media?.k==='video'?'<video id="media" playsinline controls src="'+urlOf(it)+(it.media.from||it.media.to?'#t='+(it.media.from||0)+(it.media.to?','+it.media.to:''):'')+'"></video>':'')+(it.pic?picTag(it,true):'')+'<div class="result"><b>'+esc(it.a)+'</b></div>'+(it.note?cu(it.note):'')+'<div id="mediaBox"></div>';
@@ -2461,13 +2468,14 @@ function handle(go){
  case 'rewind':if(q.clip)return;q.ms=q.who===q.owner||q.trap||q.both?0:q.t1*1000;q.out=false;return goClock();
  case 'pass':if(q.phase!=='q'||q.clip)return;q.mark=null;return pass(false);
  case 'hint':q.level++;q.v=q.o.hint.values[q.level];show();tone();return paintClock();
- case 'var':if(q.replay||q.clip)return;q.replay++;if(q.it.clip||q.it.media){stopAll();return startClip()}document.querySelector('.varBtn').disabled=true;return playClip();
+ case 'var':if(q.replay||q.clip)return;q.replay++;if(q.it.clip||q.it.media){stopAll();return startClip(true)}document.querySelector('.varBtn').disabled=true;return playClip(true);
  case 'peek':return modal('للمؤدي فقط','<div class="secret">'+esc(SECRET[v].t).replace('\n','<br>')+'</div>'+actions(primary('dismiss','إخفاء')));
  case 'go':show();return goClock();
  case 'answer':return answer();
  case 'back2q':stopAll();q.replaying=false;q.phase='q';show();return paintClock();
  case 'plPlay':return plPlay();
- case 'again':if(q.clip||q.phase!=='q'||q.replay>=reMax())return;q.replay++;stopAll();return startClip();
+ case 'again':if(q.clip||q.phase!=='q'||q.replay>=reMax())return;q.replay++;stopAll();return startClip(true);
+ case 'vstart':if(!q.wait)return;q.wait=false;if(q.it.clip||q.it.media)return startClip(true);show();return playClip(true);
  case 'vplay':{let m=$('media');$('midP')?.remove();return m?.play().catch(()=>toast(''+DL('تعذّر تشغيل المقطع على هذا الجهاز.','المقطع ما اشتغل على هالجهاز.')+''))}
  case 'spHelp':q.spell=!q.spell;show();plUi();paintClock();return;
  case 'replayA':return replayA();
