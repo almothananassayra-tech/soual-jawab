@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf8><body style="margin:4px;font:12px Arial"><pre id=o style="white-space:pre-wrap"></pre><div id=d></div><script>
+const B='https://upload.wikimedia.org/wikipedia/commons/transcoded/',e=encodeURIComponent;
+const F=[['8/8d','حروف_الأبجدية_العربية_Arabic_alphabet.ogg'],['e/ef','Arabic_alphabet_(31s,_80kbps).ogg'],['8/8f','Arabic_alphabets.ogg']];
+const N='ألف باء تاء ثاء جيم حاء خاء دال ذال راء زاي سين شين صاد ضاد طاء ظاء عين غين فاء قاف كاف لام ميم نون هاء واو ياء'.split(' ');
+function fft(re,im){let n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}for(let l=2;l<=n;l<<=1){let a=-2*Math.PI/l;for(let i=0;i<n;i+=l)for(let k=0;k<l/2;k++){let c=Math.cos(a*k),s=Math.sin(a*k),x=re[i+k+l/2]*c-im[i+k+l/2]*s,y=re[i+k+l/2]*s+im[i+k+l/2]*c;re[i+k+l/2]=re[i+k]-x;im[i+k+l/2]=im[i+k]-y;re[i+k]+=x;im[i+k]+=y}}}
+(async()=>{let q=new URLSearchParams(location.search),only=q.get('f');for(let f=0;f<3;f++){if(only!=null&&+only!==f)continue;let n=e(F[f][1]).replace(/\(/g,'%28').replace(/\)/g,'%29');
+let r=await fetch(B+F[f][0]+'/'+n+'/'+n+'.mp3').then(x=>x.arrayBuffer());let b=await new OfflineAudioContext(1,1,22050).decodeAudioData(r),d=b.getChannelData(0),sr=22050,h=220,E=[];
+for(let i=0;i+h<d.length;i+=h){let s=0;for(let j=0;j<h;j++)s+=d[i+j]**2;E.push(Math.sqrt(s/h))}
+let mx=Math.max(...E),so=[...E].sort((a,b)=>a-b),fl=so[E.length*.1|0],th=+(q.get('t')||.03)*mx+fl,seg=[],a=-1,q0=0,gap=+(q.get('g')||14);
+for(let i=0;i<E.length;i++){if(E[i]>th){if(a<0)a=i;q0=0}else if(a>=0&&++q0>gap){if(i-q0-a>8)seg.push([a/100,(i-q0+1)/100]);a=-1;q0=0}}
+if(a>=0)seg.push([a/100,E.length/100]);
+o.textContent+='FILE'+f+' dur '+b.duration.toFixed(2)+' max '+mx.toFixed(3)+' floor '+fl.toFixed(4)+' n='+seg.length+' '+JSON.stringify(seg)+'\n';
+let G=document.createElement('div');G.style.cssText='display:flex;flex-wrap:wrap;gap:5px';d_.append(G);
+seg.forEach(([s,t],k)=>{let W=150,H=130,c=document.createElement('canvas');c.width=W;c.height=H;let g=c.getContext('2d'),A=Math.max(0,s-.05),Z=A+1.1,im0=g.createImageData(W,H);for(let x=0;x<W;x++){let p=Math.floor((A+(Z-A)*x/W)*sr),re=new Float32Array(512),im=new Float32Array(512);for(let j=0;j<512;j++)re[j]=(d[p+j-256]||0)*(.5-.5*Math.cos(2*Math.PI*j/511));fft(re,im);for(let y=0;y<H;y++){let z=Math.floor((H-1-y)/H*186),v=Math.max(0,Math.min(255,(20*Math.log10(Math.hypot(re[z],im[z])/mx/50+1e-7)+62)*4.2));let m=4*(y*W+x);im0.data[m]=im0.data[m+1]=im0.data[m+2]=255-v;im0.data[m+3]=255}}g.putImageData(im0,0,0);let D=document.createElement('div');D.innerHTML=(k+1)+' '+(N[k]||'')+' '+s+'–'+t+'<br>';D.append(c);G.append(D)})}
+o.textContent+='DONE'})().catch(x=>o.textContent+='ERR DONE '+x);var d_=document.getElementById('d');</script>
