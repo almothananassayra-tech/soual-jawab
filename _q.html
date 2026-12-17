@@ -1,4 +1,0 @@
-<!DOCTYPE html><meta charset=utf8><meta name=robots content=noindex><iframe id=f src="./index.html" style="display:none"></iframe><pre id=o role=status>wait</pre><script>
-f.onload=async()=>{const w=f.contentWindow,L=w.eval("loadCat(CAT.qau).map(x=>[x.a,x.note,x.media.url])"),out=[];for(const [a,n,u] of L){const k=u.match(/(\d+)\.mp3/)[1];try{const d=(await(await fetch('https://api.alquran.cloud/v1/ayah/'+k)).json()).data,c=s=>s.replace(/[\u064B-\u0655\u0670\u0640]/g,'').replace(/ٱ/g,'ا').replace('سورة ',''),ok=c(d.surah.name).trim()===c(a).trim()&&n.includes('الآية '+d.numberInSurah+' ');if(!ok)out.push(a+'|'+n+'|'+d.surah.name+':'+d.numberInSurah)}catch(e){out.push(a+' ERR')}}
-o.textContent='checked '+L.length+' mismatches: '+out.join(' ; ')}
-</script>
