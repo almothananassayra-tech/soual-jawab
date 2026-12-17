@@ -74,5 +74,12 @@ Melodies and instruments were rendered with the TimGM6mb soundfont (Tim Brechbil
 | zh/zh_CN/chaowen/medium | CC0 |
 
 ## Film clips
-- مشاهد أفلام: official trailers streamed from YouTube's own embedded player. No files are stored here.
-- سينما زمان: short moments streamed from Wikimedia Commons, where the files are marked public domain in the United States: The Kid, The Gold Rush, The Circus, The General, The Cameraman, Le Voyage dans la lune, Nosferatu, Night of the Living Dead, Charade, His Girl Friday.
+All clips are streamed from Wikimedia Commons and play in the game's own player.
+- Public domain in the United States: The Kid, The Gold Rush, The Circus, The General, The Cameraman, Le Voyage dans la lune, Nosferatu, Night of the Living Dead, Charade, His Girl Friday, Safety Last, The Great Train Robbery, The Lost World, The Phantom of the Opera, The Cabinet of Dr. Caligari, Gulliver's Travels, Tacoma Narrows Bridge footage, Apollo 11 footage (NASA).
+- Creative Commons Attribution, (c) Blender Foundation: Big Buck Bunny, Caminandes: Gran Dillama, Tears of Steel, Sintel.
+
+## Pictures
+Lead pictures of Wikipedia articles, loaded while playing. Each answer links to its picture page, which names the author and licence.
+
+## Quran recitation
+Mishary Alafasy, streamed from the Islamic Network CDN (cdn.islamic.network).

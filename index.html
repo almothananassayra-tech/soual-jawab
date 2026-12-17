@@ -1789,7 +1789,8 @@ los|2996|3010|من مؤلف الرواية التي أُخذ منها الفيل
 cal|1498|1512|من أي بلد هذا الفيلم التعبيري الشهير؟|ألمانيا
 tac|3|24|في أي ولاية أمريكية كان هذا الجسر؟|واشنطن
 apo|22|42|ما اسم المركبة التي هبطت على القمر في هذه المهمة؟|النسر (إيغل)`;
-const vids=src=>()=>tiers(src).map(([p,l])=>{let [f,s,e,q,a]=l.split('|');return{p,q:jq(q),a,media:{k:'video',url:wm(F[f]),from:+s,to:+e}}});
+const FBY={bbb:'Big Buck Bunny',lam:'Caminandes: Gran Dillama',tos:'Tears of Steel',sin:'Sintel'};
+const vids=src=>()=>tiers(src).map(([p,l])=>{let [f,s,e,q,a]=l.split('|');return{p,q:jq(q),a,note:FBY[f]?'المقطع من فيلم '+FBY[f]+' © Blender Foundation · CC BY':undefined,media:{k:'video',url:wm(F[f]),from:+s,to:+e}}});
 const FCATS=[
 {id:'vid',n:'شوفوا اللقطة',c:'#ffc9c2',d:'مقطع فيديو قصير ثم سؤال عنه. يحتاج إنترنت.',make:vids(VD)},
 {id:'old',n:'سينما زمان',c:'#d9d3c4',d:'لقطات فيديو من أفلام كلاسيكية قديمة. تحتاج إنترنت.',make:vids(CL)}
