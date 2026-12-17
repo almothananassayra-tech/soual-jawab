@@ -1,6 +1,0 @@
-<!DOCTYPE html><meta charset=utf8><meta name=robots content=noindex><pre id=o role=status>wait</pre><script>
-(async()=>{const T=(await(await fetch('_l.json')).json()).map(x=>'File:LL-'+x+'.wav');
-const out=[];for(let i=0;i<T.length;i+=50){const j=await(await fetch('https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&prop=videoinfo&viprop=size|derivatives|extmetadata&titles='+encodeURIComponent(T.slice(i,i+50).join('|')))).json();
-for(const p of Object.values(j.query.pages)){const n=p.title.slice(8);if(!p.videoinfo){out.push(n+' MISSING');continue}const v=p.videoinfo[0],d=(v.derivatives||[]).find(x=>/mp3/.test(x.transcodekey||x.src));let prof='';try{const c=new OfflineAudioContext(1,16000,16000),b=await c.decodeAudioData(await(await fetch(d.src)).arrayBuffer()),a=b.getChannelData(0),w=800;let m=0;const R=[];for(let k=0;k+w<a.length;k+=w){let e=0,z=0;for(let q=k;q<k+w;q++){e+=a[q]*a[q];if(a[q]*a[q+1]<0)z++}e=Math.sqrt(e/w);m=Math.max(m,e);R.push([e,z/w])}prof=R.map(([e,z])=>e<m*.06?'.':z>.28?'S':z>.12?'v':e<m*.35?'n':'A').join('')}catch(e){prof='ERR '+e.message}
-out.push(n+' '+v.duration.toFixed(2)+' '+prof+' '+(v.extmetadata?.LicenseShortName?.value||''))}}o.textContent=out.join(' | ')+(' || example '+1)})()
-</script>

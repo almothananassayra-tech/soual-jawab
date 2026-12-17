@@ -83,3 +83,10 @@ Lead pictures of Wikipedia articles, loaded while playing. Each answer links to 
 
 ## Quran recitation
 Mishary Alafasy, streamed from the Islamic Network CDN (cdn.islamic.network).
+
+## تسجيلات الحروف (كلمات معكوسة)
+من ويكيميديا كومنز، مشروع Lingua Libre، وتُقصّ وتُوصل داخل اللعبة:
+- AlNatiq: أغلب الحروف (CC0)
+- Muhammad / AdrianAbdulBaha: ب، و (CC BY-SA 4.0)
+- Nehaoua: د (CC BY-SA 4.0)
+- Rashed Aljahdali: ز، ظ، همزة (CC BY 4.0)
