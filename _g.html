@@ -2691,4 +2691,4 @@ track('visit');
 setDialect(!!S.jo);
 home();
 loadMine();
-</script><script>setTimeout(()=>{const u=new URLSearchParams(location.search),id=u.get('c'),by=u.has('a');document.body.innerHTML='<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;direction:rtl">'+loadCat(CAT[id]).slice(+u.get('f')||0,(+u.get('f')||0)+48).map(x=>'<div style="font:12px sans-serif">'+x.a+' '+x.p+geoHtml(x,by)+'</div>').join('')+'</div>';document.body.style.overflow='auto';document.querySelectorAll('[data-geo]').forEach(e=>geoDraw(e))},1500)</script></body></html>
+</script><script>setTimeout(()=>{handle('newgame');for(const c of'shp wmp per riv ppl2 cmp'.split(' '))handle('cat:'+c);for(const t of[0,1])for(const a of['two','trap','phone'])handle('aidpick:'+t+'-'+a);handle('begin');const u=new URLSearchParams(location.search);handle('open:'+u.get('s'));setTimeout(()=>{document.title='MS '+R.ms+' run '+R.run+' clip '+R.clip;if(u.has('a'))handle('answer')},5000)},1200)</script></body></html>
