@@ -85,6 +85,7 @@ Lead pictures of Wikipedia articles, loaded while playing. Each answer links to 
 Mishary Alafasy, streamed from the Islamic Network CDN (cdn.islamic.network).
 
 ## تسجيل الحروف (كلمات معكوسة)
-«حروف الأبجدية العربية Arabic alphabet.ogg» بصوت Ibraheem alex، من ويكيبيديا العربية وويكيميديا كومنز، رخصة GFDL.
-https://commons.wikimedia.org/wiki/File:حروف_الأبجدية_العربية_Arabic_alphabet.ogg
-يُقصّ التسجيل إلى حروف وتُوصل داخل اللعبة.
+كل الحروف بصوت AlNatiq، مشروع Lingua Libre على ويكيميديا كومنز، رخصة CC0.
+
+## مراجعة الأسئلة الدينية
+نص القرآن: alquran.cloud (quran-simple-clean). الأحاديث: صحيح البخاري وصحيح مسلم من fawazahmed0/hadith-api.
