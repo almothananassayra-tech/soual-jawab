@@ -96,3 +96,6 @@ Mishary Alafasy, streamed from the Islamic Network CDN (cdn.islamic.network).
 ## الخرائط وكلمة «مسافة»
 - فئة «دبوس على الخريطة»: خرائط © المساهمون في OpenStreetMap (ODbL)، https://www.openstreetmap.org/copyright
 - كلمة «مسافة» في «كلمات معكوسة»: الملف Ar-مسافة.ogg على ويكيميديا كومنز، Mustapha Nhaily و Nicolas Vion، CC BY 3.0 US.
+
+## حدود الدول
+فئتا «شكل الدولة» و«دبوس على العالم» ترسمان الحدود من Natural Earth (ملك عام) عبر حزمة world-atlas 2.0.2 (ISC). الحدود للعب فقط وليست موقفًا سياسيًا.
