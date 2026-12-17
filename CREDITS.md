@@ -92,3 +92,7 @@ Mishary Alafasy, streamed from the Islamic Network CDN (cdn.islamic.network).
 
 ## مقاطع الفيديو والصور الجديدة
 كل المقاطع من ويكيميديا كومنز، وروابط صفحاتها وأصحابها ورخصها تظهر داخل اللعبة في «طريقة اللعب» ضمن «مصادر الصور والأصوات». الصور من ويكيبيديا بالطريقة نفسها.
+
+## الخرائط وكلمة «مسافة»
+- فئة «دبوس على الخريطة»: خرائط © المساهمون في OpenStreetMap (ODbL)، https://www.openstreetmap.org/copyright
+- كلمة «مسافة» في «كلمات معكوسة»: الملف Ar-مسافة.ogg على ويكيميديا كومنز، Mustapha Nhaily و Nicolas Vion، CC BY 3.0 US.
