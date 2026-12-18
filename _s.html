@@ -1,0 +1,15 @@
+<meta charset=utf8><pre id=o style="white-space:pre-wrap;direction:ltr">working</pre><script>
+const Q=`vacuum cleaner|hair dryer|washing machine|blender kitchen|microwave oven beep|electric shaver|toothbrush brushing|toilet flush|shower water|water tap faucet|kettle boiling whistle|frying pan sizzling|chopping vegetables knife|pouring water glass|soda can opening|coffee grinder|coffee machine espresso|dishes washing
+motorcycle engine|car engine start|car horn|ambulance siren|police siren|train passing|steam train whistle|airplane takeoff|helicopter|bicycle bell|truck reversing beep|lawn mower|car door close|tram bell|ship horn
+rooster crowing|chicken hen clucking|cat meow|cat purring|dog barking|sheep bleating|goat|cow mooing|donkey braying|horse neigh|horse galloping hooves|pigeon cooing|crow caw|frog croaking|cricket chirping|bee buzzing|mosquito|duck quack|turkey gobble|camel|lion roar|elephant trumpet|owl hoot|wolf howl|sparrow chirping|seagull|monkey chimpanzee|parrot
+baby crying|baby laughing|laughter|snoring|sneeze|cough|applause|whistling human|footsteps walking|heartbeat|crowd cheering stadium|kiss|yawn|finger snapping|burp
+door creaking|door knocking|doorbell|keys jingling|telephone ringing old|mobile phone vibrating|busy tone telephone|keyboard typing|typewriter|printer printing|camera shutter|scissors cutting|zipper|alarm clock ringing|clock ticking|cuckoo clock|school bell|church bell|coins|paper tearing|page turning|sewing machine|match lighting fire|stapler|balloon pop|glass breaking|light switch|elevator|cash register
+hammer nail|hand saw wood|electric drill|chainsaw|jackhammer|angle grinder|construction|axe chopping wood
+rain|thunder|wind howling|ocean waves|fire crackling|stream river|fireworks|waterfall
+basketball bouncing|table tennis|referee whistle|tennis match|bowling|billiards|swimming splash|skateboard|football kick`.split(/[|\n]/);
+const u=new URLSearchParams(location.search),A=+u.get('f')||0,N=+u.get('n')||40;
+(async()=>{let S=Q.slice(A,A+N),o=[];for(const q of S){let j=null;for(let k=0;k<4&&!j;k++){try{let r=await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch='+encodeURIComponent('filetype:audio '+q)+'&prop=videoinfo&viprop=url|size|extmetadata&viextmetadatafilter=LicenseShortName|ImageDescription');if(r.ok)j=await r.json()}catch(e){}if(!j)await new Promise(r=>setTimeout(r,1500*(k+1)))}
+let L=(j?.query?.pages||[]).sort((a,b)=>a.index-b.index).filter(p=>!/^File:(LL-|En-|De-|Fr-|.*[- ](pronunciation|article))/i.test(p.title)&&!/\.(mid|midi)$/i.test(p.title)).map(p=>{let v=p.videoinfo?.[0]||{};return[p.title.slice(5),Math.round((v.duration||0)*10)/10,v.extmetadata?.LicenseShortName?.value||'',(v.extmetadata?.ImageDescription?.value||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').slice(0,70)]}).filter(x=>x[1]>=1&&x[1]<600).slice(0,6);
+o.push('## '+q+'\n'+L.map(x=>x.join(' | ')).join('\n'));await new Promise(r=>setTimeout(r,120))}
+document.getElementById('o').textContent=o.join('\n')+'\nDONE'})()
+</script>
