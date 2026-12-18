@@ -99,3 +99,74 @@ Mishary Alafasy, streamed from the Islamic Network CDN (cdn.islamic.network).
 
 ## حدود الدول
 فئتا «شكل الدولة» و«دبوس على العالم» ترسمان الحدود من Natural Earth (ملك عام) عبر حزمة world-atlas 2.0.2 (ISC). الحدود للعب فقط وليست موقفًا سياسيًا.
+
+# Real sound recordings
+
+The "what is this sound" category streams excerpts (shortened, level-adjusted) of Wikimedia Commons recordings. Author and licence (public domain, CC0, CC BY or CC BY-SA) are on each file page:
+
+- https://commons.wikimedia.org/wiki/File:157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav
+- https://commons.wikimedia.org/wiki/File:218318_splicesound_referee-whistle-blow-gymnasium.wav
+- https://commons.wikimedia.org/wiki/File:Alarmclock-mechanical.ogg
+- https://commons.wikimedia.org/wiki/File:American_police_siren_i.ogg
+- https://commons.wikimedia.org/wiki/File:Angle_Grinder_cutting_a_steel_chain_-_Soundbite.ogg
+- https://commons.wikimedia.org/wiki/File:Audio_recording_opening_soda_beverage_can.ogg
+- https://commons.wikimedia.org/wiki/File:Bee_Buzzing_Sound_-_Animal_Sounds.opus
+- https://commons.wikimedia.org/wiki/File:Brushing_teeth.ogg
+- https://commons.wikimedia.org/wiki/File:Buckling_on_seatbelt_clattering.ogg
+- https://commons.wikimedia.org/wiki/File:Canon_T50_shutter_noise.ogg
+- https://commons.wikimedia.org/wiki/File:Cha_Ching_Register-Muska666-173262285.wav
+- https://commons.wikimedia.org/wiki/File:Clock_ticking.ogg
+- https://commons.wikimedia.org/wiki/File:Coffee_grinder.ogg
+- https://commons.wikimedia.org/wiki/File:Coins_dropped_in_metallic_moneybox.ogg
+- https://commons.wikimedia.org/wiki/File:Cruise_ship_Albatros_ship_horn.ogg
+- https://commons.wikimedia.org/wiki/File:Doorbell-classic-dingdong.ogg
+- https://commons.wikimedia.org/wiki/File:Double_sneeze_%28man%29.ogg
+- https://commons.wikimedia.org/wiki/File:Dove_cooing.ogg
+- https://commons.wikimedia.org/wiki/File:Drilling_next_door_5.ogg
+- https://commons.wikimedia.org/wiki/File:Drinking_a_glass_of_wat.ogg
+- https://commons.wikimedia.org/wiki/File:Elektrorasur-01.ogg
+- https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg
+- https://commons.wikimedia.org/wiki/File:Espresso_machine.ogg
+- https://commons.wikimedia.org/wiki/File:Field_cricket_unedited.ogg
+- https://commons.wikimedia.org/wiki/File:Finger_clicks.ogg
+- https://commons.wikimedia.org/wiki/File:Fireworks_piece.ogg
+- https://commons.wikimedia.org/wiki/File:Glass_breaking_%28Gravity_Sound%29.wav
+- https://commons.wikimedia.org/wiki/File:Gulls_above_the_street_at_dawn.ogg
+- https://commons.wikimedia.org/wiki/File:Heartbeat_speedsup.wav
+- https://commons.wikimedia.org/wiki/File:Helicopter_flying_overhead.wav
+- https://commons.wikimedia.org/wiki/File:Hen_announcing_shes_lain_an_egg.ogg
+- https://commons.wikimedia.org/wiki/File:Het_aanstaan_van_een_stofzuiger_-_SoundCloud_-_Beeld_en_Geluid.ogg
+- https://commons.wikimedia.org/wiki/File:Howling_wind.ogg
+- https://commons.wikimedia.org/wiki/File:Inkjet_printer_on_and_off.ogg
+- https://commons.wikimedia.org/wiki/File:Kettle_whistle.ogg
+- https://commons.wikimedia.org/wiki/File:Meleagris_gallopavo_-_Wild_Turkey_XC136045.ogg
+- https://commons.wikimedia.org/wiki/File:Microwave_oven.ogg
+- https://commons.wikimedia.org/wiki/File:N%C3%A4hmaschine.ogg
+- https://commons.wikimedia.org/wiki/File:Old_school_bell_1.ogg
+- https://commons.wikimedia.org/wiki/File:Parovoz_sound.ogg
+- https://commons.wikimedia.org/wiki/File:Perfect_Strike.wav
+- https://commons.wikimedia.org/wiki/File:Ping_pong.ogg
+- https://commons.wikimedia.org/wiki/File:Purring_cat_bertie.ogg
+- https://commons.wikimedia.org/wiki/File:Rejection_letter_cut_into_pieces.ogg
+- https://commons.wikimedia.org/wiki/File:Rire_de_b%C3%A9b%C3%A9_de_9_mois.ogg
+- https://commons.wikimedia.org/wiki/File:Sea_waves.wav
+- https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg
+- https://commons.wikimedia.org/wiki/File:Shower.ogg
+- https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg
+- https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga
+- https://commons.wikimedia.org/wiki/File:Snoring_of_old_man.ogg
+- https://commons.wikimedia.org/wiki/File:Strix_aluco_male.oga
+- https://commons.wikimedia.org/wiki/File:Talking_Parrot_%28Psittacula_krameri%29.ogg
+- https://commons.wikimedia.org/wiki/File:Thunder_01.ogg
+- https://commons.wikimedia.org/wiki/File:Toilet_flush.wav
+- https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg
+- https://commons.wikimedia.org/wiki/File:Typing_-_Model_M_1986.ogg
+- https://commons.wikimedia.org/wiki/File:WWS_Carpetbeater.ogg
+- https://commons.wikimedia.org/wiki/File:WWS_Shoemakerhammeringwoodennails.ogg
+- https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg
+- https://commons.wikimedia.org/wiki/File:WWS_Wheelwrightwoodsaw.ogg
+- https://commons.wikimedia.org/wiki/File:Washing_machine_last_spin.ogg
+- https://commons.wikimedia.org/wiki/File:Wiehern.ogg
+- https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg
+- https://commons.wikimedia.org/wiki/File:Yamaha_RX-100_accelerates_to_top_speed.ogg
+- https://commons.wikimedia.org/wiki/File:Yawning_1.ogg
