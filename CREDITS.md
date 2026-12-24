@@ -351,7 +351,6 @@ G. Eric and Edith Matson Photograph Collection, Library of Congress, public doma
 - https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Jon_speaking_Basque.webm
 - https://commons.wikimedia.org/wiki/File:Wikitongues-_Safal_speaking_Nepali.webm
 - https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Randeep_speaking_Powadhi_Punjabi.webm
-- https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Artur_speaking_Catalan.webm
 - https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Khulan_speaking_Mongolian.webm
 - https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Keith_speaking_Maltese.webm
 - https://commons.wikimedia.org/wiki/File:%E6%97%A5%E6%9C%AC%E5%9B%BD%E6%86%B2%E6%B3%95%E5%89%8D%E6%96%87.ogg
