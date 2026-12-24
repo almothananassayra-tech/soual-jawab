@@ -170,3 +170,35 @@ The "what is this sound" category streams excerpts (shortened, level-adjusted) o
 - https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg
 - https://commons.wikimedia.org/wiki/File:Yamaha_RX-100_accelerates_to_top_speed.ogg
 - https://commons.wikimedia.org/wiki/File:Yawning_1.ogg
+
+# Old photos of Jordan
+
+G. Eric and Edith Matson Photograph Collection, Library of Congress, public domain, via Wikimedia Commons (cropped in the game):
+
+- Petra. Khazne LOC matpc.04475.jpg
+- East of the Jordan and Dead Sea. Columns of the forum (Jerash) LOC matpc.05765.jpg
+- Visit of H.R.H. the Crown Prince of Sweden in December 1934. H.R.H. bathing in the Dead Sea LOC matpc.18633.jpg
+- Visit of H.R.H. the Crown Prince of Sweden in December 1934. The Prince & his party in the Roman theatre of Amman LOC matpc.18634.jpg
+- Ajlun Castle LOC matpc.14163.jpg
+- Petra. The theatre LOC matpc.06889.jpg
+- Petra in Transjordan. Sik between el-Khazne and the theatre LOC matpc.01645.jpg
+- Petra in Transjordan. Temple of Ed-Deir from the W. LOC matpc.00107.jpg
+- Jerash, pillars of Temple of Artemis LOC matpc.12977.jpg
+- Petra in Transjordan. Railroad station at el-Ma'an LOC matpc.01625.jpg
+- Jericho and Dead Sea area and River Jordan. River Jordan, the Allenby Bridge LOC matpc.22904.jpg
+- Street in Es-Salt (Salt in Transjordan) LOC matpc.20440.jpg
+- El-Azrak & Wadi Sirhan in the Arabian desert. Druse (i.e., Druze) political refugees from Jebel Druse (The Hauran). El-Azrak. The oasis and castle LOC matpc.06440.jpg
+- Gulf of Akaba. Head of the Gulf. Showing mountains on the Hedjaz (i.e., Hejaz) side LOC matpc.00251.jpg
+- Amman. 24th anniversary of Arab revolt under King Hussein & Lawrence, celebration Sept. 11, 1940. View of the city, cultural section showing the mosque, closer view LOC matpc.20906.jpg
+- East of the Jordan and Dead Sea. Greek church at Madeba LOC matpc.01701.jpg
+- East of the Jordan and Dead Sea. Triumphal arch, Jerash LOC matpc.05762.jpg
+- East of Jordan and the Dead Sea. General view of Kerak LOC matpc.06951.jpg
+- Air route to Baghdad via Amman and the desert. Amman showing Roman theatre and Philadelphia Hotel LOC matpc.15936.jpg
+- East of the Jordan and Dead Sea. Es-Salt LOC matpc.05761.jpg
+- Odeum at Amman LOC matpc.11429.jpg
+- East of Jordan and the Dead Sea. Tunnelled entrance to Kerak LOC matpc.06953.jpg
+- Herod's hot baths of Callirrhoe. Wady Zerka Main looking down the gorge to the hot springs LOC matpc.15290.jpg
+- Prince Emir Saud's visit to Emir Abdullah in Amman, Transjordan. Arab Legion mounted on camels LOC matpc.20015.jpg
+- Madeba mosaic map of Jerusalem LOC matpc.11818.jpg
+- Ajlun district. Kalaat Er-Rabad. One of the castle towers LOC matpc.02775.jpg
+- Petra. Tomb with urn LOC matpc.06898.jpg
