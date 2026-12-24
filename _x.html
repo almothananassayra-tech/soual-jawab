@@ -43,6 +43,20 @@ async function wh(){
    let g=await m.generate({...inp,language:force||e[0][0],task:'transcribe',max_new_tokens:80}),tx=tk.batch_decode(g,{skip_special_tokens:true})[0];
    say(' '+s+'s '+lufs(c,SR).toFixed(0)+'dB '+e.slice(0,3).map(q=>q[0]+Math.round(100*Math.exp(q[1]-mx)/Z)).join(' ')+' :'+tx);await W(5)}}catch(e){say(k+' ERR '+f+' '+e)}}
 }
+/* scan a file every few seconds: language, confidence, text */
+async function scan(){
+ let t=await import(TF),id=P.get('m')||'onnx-community/whisper-base',pr=await t.AutoProcessor.from_pretrained(id),tk=await t.AutoTokenizer.from_pretrained(id),m=await t.WhisperForConditionalGeneration.from_pretrained(id,{dtype:{encoder_model:'q8',decoder_model_merged:'q8'}}),ids=Object.entries(m.generation_config.lang_to_id).map(([k,v])=>[k.slice(2,-2),v]);
+ let T=P.get('f').split('|'),D=+(P.get('d')||12),st=+(P.get('st')||12),U=await urls(T),force=P.get('l');
+ for(const f of T){let v=U[f];if(!v){say('MISSING '+f);continue}try{let x=await pcm(v.u),dur=x.length/SR,a=+(P.get('a')||0),b=Math.min(dur,+(P.get('b')||120));say('## '+f+' | '+dur.toFixed(0)+'s | '+v.k);
+  for(let s=a;s+4<b;s+=st){let c=cut(x,s,s+D),inp=await pr(c),o=await m({...inp,decoder_input_ids:new t.Tensor('int64',[50258n],[1,1])}),lg=o.logits.data,e=ids.map(([n,i])=>[n,lg[i]]),mx=Math.max(...e.map(q=>q[1])),Z=e.reduce((a,q)=>a+Math.exp(q[1]-mx),0);e.sort((a,b)=>b[1]-a[1]);
+   let tx='';if(P.get('tx')!=='0'){let g=await m.generate({...inp,language:force||e[0][0],task:'transcribe',max_new_tokens:70});tx=tk.batch_decode(g,{skip_special_tokens:true})[0].slice(0,170)}
+   say(' '+s+'s '+lufs(c,SR).toFixed(0)+'dB '+e.slice(0,2).map(q=>q[0]+Math.round(100*Math.exp(q[1]-mx)/Z)).join(' ')+' :'+tx);await W(5)}}catch(e){say('ERR '+f+' '+e)}}
+}
+/* can we fetch only a part of an mp3 and decode it? */
+async function part(){
+ for(const f of P.get('f').split('|')){let U=await urls([f]),u=U[f].u;try{let h=await fetch(u,{headers:{Range:'bytes=0-65535'}});let cr=h.headers.get('content-range'),b=await h.arrayBuffer();say(f+' '+h.status+' '+cr+' len '+b.byteLength+' dur '+U[f].d+' '+u);
+  let h2=await fetch(u,{headers:{Range:'bytes=400000-900000'}}),b2=await h2.arrayBuffer(),c=new OfflineAudioContext(1,1,44100),a=await c.decodeAudioData(b2);say(' part decoded '+a.duration.toFixed(2)+'s -> '+Math.round(500000*8/a.duration/1000)+' kbps')}catch(e){say(f+' ERR '+e)}}
+}
 async function fact(){
  const L=await(await fetch('_f.json')).json(),T=[...new Set(L.map(x=>x[1]))],D={};for(let i=0;i<T.length;i+=8){let b=T.slice(i,i+8),j=await(await fetch('https://en.wikipedia.org/w/api.php?origin=*&action=query&format=json&formatversion=2&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent(b.join('|')))).json(),m={};for(const k of['normalized','redirects'])(j.query[k]||[]).forEach(x=>m[x.from]=x.to);for(const t of b){let u=t;for(let n=0;n<4&&m[u];n++)u=m[u];D[t]=j.query.pages.find(p=>p.title===u)?.revisions?.[0].slots.main.content||''}await W(300)}
  let ok=0;for(const[q,t,R]of L){let w=D[t];if(!w){say('NOPAGE '+q+' '+t);continue}let hit=R.filter(r=>new RegExp(r,'is').test(w));if(hit.length<R.length)say((hit.length?'PART ':'MISS ')+q+' '+t+' missing: '+R.filter(r=>!hit.includes(r)).join(' , '));else ok++}say('OK '+ok+' of '+L.length)
@@ -72,5 +86,5 @@ async function al(){
  for(const[k,f]of T){let v=U[f];if(!v){say(k+' MISSING '+f);continue}try{let x=await pcm(v.u,11025),c=chroma(cut(x,0,+(P.get('w')||200),11025)),me=align(R[k],c),o=all.filter(q=>q!==k).map(q=>[q,align(R[q],c).c]).sort((a,b)=>a[1]-b[1]);
   let sg=cut(x,me.a,me.b,11025);say(k+' | '+f.slice(0,60)+' | '+(x.length/11025).toFixed(0)+'s | cost '+me.c.toFixed(3)+' at '+me.a.toFixed(1)+'-'+me.b.toFixed(1)+' | next '+o[0][0]+' '+o[0][1].toFixed(3)+' | rank '+(1+o.filter(q=>q[1]<me.c).length)+' | '+lufs(sg,11025).toFixed(0)+'dB | '+v.k)}catch(e){say(k+' ERR '+f+' '+e)}await W(50)}
 }
-try{await({search,cat,reach,wh,ast,al,fact}[op])();o.textContent='DONE '+out.length}catch(e){o.textContent='ERR '+e}
+try{await({search,cat,reach,wh,ast,al,fact,scan,part}[op])();o.textContent='DONE '+out.length}catch(e){o.textContent='ERR '+e}
 </script>
