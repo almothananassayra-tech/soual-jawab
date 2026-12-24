@@ -1,0 +1,19 @@
+<meta charset=utf8><meta name=robots content=noindex><title>sound check</title><p id=o>working</p><pre id=r style="font:12px monospace;white-space:pre-wrap"></pre><script type=module>
+const P=new URLSearchParams(location.search),op=P.get('op'),out=[],say=(s)=>{out.push(s);r.textContent=out.join('\n')},W=ms=>new Promise(k=>setTimeout(k,ms));
+const api=async q=>(await fetch('https://commons.wikimedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&'+q)).json();
+const strip=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+async function search(){
+ const n=P.get('n')||8,t=P.get('t')||'audio';
+ for(const q of P.get('q').split('|')){
+  let j=await api('generator=search&gsrnamespace=6&gsrlimit='+n+'&gsrsearch='+encodeURIComponent(q+' filetype:'+t)+'&prop=imageinfo&iiprop=size|extmetadata&iiextmetadatafilter=LicenseShortName');
+  say('# '+q);for(const p of (j.query?.pages||[]).sort((a,b)=>a.index-b.index)){let i=p.imageinfo?.[0]||{};say(p.title.slice(5)+' | '+Math.round(i.duration||0)+'s | '+strip(i.extmetadata?.LicenseShortName?.value))}
+  await W(250)}
+}
+async function cat(){
+ let c=P.get('c'),k='',n=0;do{let j=await api('list=categorymembers&cmtype='+(P.get('t')||'file')+'&cmlimit=500&cmtitle='+encodeURIComponent('Category:'+c)+(k?'&cmcontinue='+encodeURIComponent(k):''));say((j.query?.categorymembers||[]).map(x=>x.title.replace(/^(File|Category):/,'').replace(/^WIKITONGUES- /,'')).join(P.get('s')||'\n'));k=j.continue?.cmcontinue;n++}while(k&&n<6)
+}
+async function reach(){
+ for(const u of ['https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/package.json','https://huggingface.co/Xenova/ast-finetuned-audioset-10-10-0.4593/resolve/main/config.json','https://huggingface.co/onnx-community/whisper-base/resolve/main/config.json','https://tfhub.dev/google/tfjs-model/yamnet/tfjs/1/model.json?tfjs-format=file']){try{let x=await fetch(u);say(x.status+' '+u)}catch(e){say('ERR '+u+' '+e)}}
+}
+try{await({search,cat,reach}[op])();o.textContent='DONE '+out.length}catch(e){o.textContent='ERR '+e}
+</script>
