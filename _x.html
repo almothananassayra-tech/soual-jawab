@@ -52,10 +52,14 @@ async function scan(){
    let tx='';if(P.get('tx')!=='0'){let g=await m.generate({...inp,language:force||e[0][0],task:'transcribe',max_new_tokens:70});tx=tk.batch_decode(g,{skip_special_tokens:true})[0].slice(0,170)}
    say(' '+s+'s '+lufs(c,SR).toFixed(0)+'dB '+e.slice(0,2).map(q=>q[0]+Math.round(100*Math.exp(q[1]-mx)/Z)).join(' ')+' :'+tx);await W(5)}}catch(e){say('ERR '+f+' '+e)}}
 }
-/* can we fetch only a part of an mp3 and decode it? */
+/* mp3 frame table: time -> byte */
+function frames(b){const d=new Uint8Array(b),BR1=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],BR2=[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160],F=[];let i=0,t=0;if(d[0]===73&&d[1]===68&&d[2]===51)i=10+((d[6]&127)<<21|(d[7]&127)<<14|(d[8]&127)<<7|d[9]&127);
+ while(i+4<d.length){if(d[i]!==255||(d[i+1]&0xe0)!==0xe0){i++;continue}let v=d[i+1]>>3&3,l=d[i+1]>>1&3,bi=d[i+2]>>4,si=d[i+2]>>2&3;if(v===1||l!==1||bi===0||bi===15||si===3){i++;continue}let sr=[44100,48000,32000][si]/(v===3?1:v===2?2:4),br=(v===3?BR1:BR2)[bi]*1000,n=Math.floor((v===3?144:72)*br/sr)+(d[i+2]>>1&1);F.push([t,i]);t+=(v===3?1152:576)/sr;i+=n}
+ F.push([t,d.length]);return F}
+const bytes=(F,a,b)=>{let x=F.findLast(f=>f[0]<=Math.max(0,a-.12))||F[0],y=F.find(f=>f[0]>=b+.1)||F.at(-1);return[x[1],y[1],x[0]]};
 async function part(){
- for(const f of P.get('f').split('|')){let U=await urls([f]),u=U[f].u;try{let h=await fetch(u,{headers:{Range:'bytes=0-65535'}});let cr=h.headers.get('content-range'),b=await h.arrayBuffer();say(f+' '+h.status+' '+cr+' len '+b.byteLength+' dur '+U[f].d+' '+u);
-  let h2=await fetch(u,{headers:{Range:'bytes=400000-900000'}}),b2=await h2.arrayBuffer(),c=new OfflineAudioContext(1,1,44100),a=await c.decodeAudioData(b2);say(' part decoded '+a.duration.toFixed(2)+'s -> '+Math.round(500000*8/a.duration/1000)+' kbps')}catch(e){say(f+' ERR '+e)}}
+ for(const f of P.get('f').split('|')){let U=await urls([f]),u=U[f].u.split('?')[0];try{let full=await grab(u),F=frames(full),[p,q,t]=bytes(F,60,72);say(f+' '+full.byteLength+' frames '+F.length+' dur '+F.at(-1)[0].toFixed(2)+' vs '+U[f].d.toFixed(2)+' bytes '+p+'-'+q);
+  for(const o of[{},{cache:'no-store'}]){let h2=await fetch(u,{headers:{Range:'bytes='+p+'-'+(q-1)},...o}),b2=await h2.arrayBuffer(),n=b2.byteLength,c=new OfflineAudioContext(1,1,44100),a=await c.decodeAudioData(b2);say(' '+h2.status+' '+n+' part decoded '+a.duration.toFixed(2)+'s')}}catch(e){say(f+' ERR '+e)}}
 }
 async function fact(){
  const L=await(await fetch('_f.json')).json(),T=[...new Set(L.map(x=>x[1]))],D={};for(let i=0;i<T.length;i+=8){let b=T.slice(i,i+8),j=await(await fetch('https://en.wikipedia.org/w/api.php?origin=*&action=query&format=json&formatversion=2&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent(b.join('|')))).json(),m={};for(const k of['normalized','redirects'])(j.query[k]||[]).forEach(x=>m[x.from]=x.to);for(const t of b){let u=t;for(let n=0;n<4&&m[u];n++)u=m[u];D[t]=j.query.pages.find(p=>p.title===u)?.revisions?.[0].slots.main.content||''}await W(300)}
