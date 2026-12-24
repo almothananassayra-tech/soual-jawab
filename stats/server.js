@@ -8,6 +8,7 @@ const PAGE=fs.readFileSync(path.join(__dirname,'admin.html'));
 const SCHEMA=`create table if not exists visits(uid text not null,at timestamptz not null default now(),device text,country text,jo boolean);
 create index if not exists visits_at on visits(at);create index if not exists visits_uid on visits(uid);
 create table if not exists games(uid text not null,gid text not null,started timestamptz not null default now(),seen timestamptz not null default now(),done boolean not null default false,n int not null default 0,a int,b int,cats jsonb,device text,country text,jo boolean,primary key(uid,gid));
+alter table games add column if not exists s3 int;
 create index if not exists games_seen on games(seen);`;
 let ready=null;const init=()=>ready=ready||db.query(SCHEMA).catch(e=>{ready=null;throw e});
 // simple in-memory limits, per address
@@ -23,9 +24,9 @@ async function event(q){
  await init();
  if(x.t==='visit'){await db.query('insert into visits(uid,device,country,jo) values($1,$2,$3,$4)',[x.u,dev,cc,jo]);return 204}
  if(!/^\d{10,16}$/.test(x.g))return 400;
- let cats=Array.isArray(x.cats)?x.cats.slice(0,6).map(c=>String(c).slice(0,30)):[];
- await db.query(`insert into games(uid,gid,done,n,a,b,cats,device,country,jo) values($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10)
- on conflict(uid,gid) do update set seen=now(),done=games.done or excluded.done,n=excluded.n,a=excluded.a,b=excluded.b,jo=excluded.jo`,[x.u,x.g,x.t==='end',int(x.n,0,36),int(x.a,-1e6,1e6),int(x.b,-1e6,1e6),JSON.stringify(cats),dev,cc,jo]);
+ let cats=Array.isArray(x.cats)?x.cats.slice(0,9).map(c=>String(c).slice(0,30)):[];
+ await db.query(`insert into games(uid,gid,done,n,a,b,cats,device,country,jo,s3) values($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,$11)
+ on conflict(uid,gid) do update set seen=now(),done=games.done or excluded.done,n=excluded.n,a=excluded.a,b=excluded.b,s3=excluded.s3,jo=excluded.jo`,[x.u,x.g,x.t==='end',int(x.n,0,54),int(x.a,-1e6,1e6),int(x.b,-1e6,1e6),JSON.stringify(cats),dev,cc,jo,x.c==null?null:int(x.c,-1e6,1e6)]);
  return 204
 }
 const ACTIVE="not done and seen>now()-interval '3 minutes'",DAY=c=>`(${c} at time zone '${TZ}')::date`;
@@ -33,8 +34,8 @@ async function stats(){
  await init();const one=async s=>(await db.query(s)).rows;
  let [[t],active,recent,days,cats,devices,countries]=await Promise.all([
  one(`select (select count(distinct uid)::int from visits) users,(select count(*)::int from visits) visits,(select count(distinct uid)::int from visits where ${DAY('at')}=${DAY('now()')}) users_today,(select count(*)::int from games) games,(select count(*)::int from games where ${DAY('started')}=${DAY('now()')}) games_today,(select count(*)::int from games where done) finished,(select count(*)::int from games where ${ACTIVE}) active,(select count(*)::int from (select uid from visits group by uid having count(distinct ${DAY('at')})>1) z) returning_users`),
- one(`select left(uid,4) who,started,seen,n,a,b,cats,device,country,jo from games where ${ACTIVE} order by started desc limit 50`),
- one(`select left(uid,4) who,started,seen,done,n,a,b,cats,device,country,jo from games order by started desc limit 200`),
+ one(`select left(uid,4) who,started,seen,n,a,b,s3,cats,device,country,jo from games where ${ACTIVE} order by started desc limit 50`),
+ one(`select left(uid,4) who,started,seen,done,n,a,b,s3,cats,device,country,jo from games order by started desc limit 200`),
  one(`select to_char(d,'YYYY-MM-DD') as day,(select count(distinct uid)::int from visits where ${DAY('at')}=d::date) users,(select count(*)::int from games where ${DAY('started')}=d::date) games from generate_series(${DAY('now()')}-13,${DAY('now()')},interval '1 day') d order by d desc`),
  one(`select c as name,count(*)::int n from games,jsonb_array_elements_text(cats) c group by c order by n desc,c limit 15`),
  one(`select coalesce(device,'?') as name,count(distinct uid)::int n from visits group by 1 order by n desc`),
