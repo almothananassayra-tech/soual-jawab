@@ -43,6 +43,10 @@ async function wh(){
    let g=await m.generate({...inp,language:force||e[0][0],task:'transcribe',max_new_tokens:80}),tx=tk.batch_decode(g,{skip_special_tokens:true})[0];
    say(' '+s+'s '+lufs(c,SR).toFixed(0)+'dB '+e.slice(0,3).map(q=>q[0]+Math.round(100*Math.exp(q[1]-mx)/Z)).join(' ')+' :'+tx);await W(5)}}catch(e){say(k+' ERR '+f+' '+e)}}
 }
+async function fact(){
+ const L=await(await fetch('_f.json')).json(),T=[...new Set(L.map(x=>x[1]))],D={};for(let i=0;i<T.length;i+=8){let b=T.slice(i,i+8),j=await(await fetch('https://en.wikipedia.org/w/api.php?origin=*&action=query&format=json&formatversion=2&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent(b.join('|')))).json(),m={};for(const k of['normalized','redirects'])(j.query[k]||[]).forEach(x=>m[x.from]=x.to);for(const t of b){let u=t;for(let n=0;n<4&&m[u];n++)u=m[u];D[t]=j.query.pages.find(p=>p.title===u)?.revisions?.[0].slots.main.content||''}await W(300)}
+ let ok=0;for(const[q,t,R]of L){let w=D[t];if(!w){say('NOPAGE '+q+' '+t);continue}let hit=R.filter(r=>new RegExp(r,'is').test(w));if(hit.length<R.length)say((hit.length?'PART ':'MISS ')+q+' '+t+' missing: '+R.filter(r=>!hit.includes(r)).join(' , '));else ok++}say('OK '+ok+' of '+L.length)
+}
 async function ast(){
  let t=await import(TF),p=await t.pipeline('audio-classification','Xenova/ast-finetuned-audioset-10-10-0.4593',{dtype:'q8'}),G=LJ[P.get('g')||'snd'],a=+(P.get('a')||0),b=+(P.get('b')||999),L=G.slice(a,b),U=await urls(L.map(x=>x[0]));
  for(const[f,s,e,an]of L){let v=U[f];if(!v){say('MISSING '+f);continue}try{let x=await pcm(v.u),c=cut(x,s,e),r=await p(c,{top_k:4});say(an+' | '+f.slice(0,40)+' | '+lufs(c,SR).toFixed(0)+'dB pk'+peak(c).toFixed(2)+' '+(x.length/SR).toFixed(1)+'s | '+r.map(q=>q.label.split(',')[0]+' '+Math.round(q.score*100)).join(', '))}catch(er){say('ERR '+f+' '+er)}await W(150)}
@@ -68,5 +72,5 @@ async function al(){
  for(const[k,f]of T){let v=U[f];if(!v){say(k+' MISSING '+f);continue}try{let x=await pcm(v.u,11025),c=chroma(cut(x,0,+(P.get('w')||200),11025)),me=align(R[k],c),o=all.filter(q=>q!==k).map(q=>[q,align(R[q],c).c]).sort((a,b)=>a[1]-b[1]);
   let sg=cut(x,me.a,me.b,11025);say(k+' | '+f.slice(0,60)+' | '+(x.length/11025).toFixed(0)+'s | cost '+me.c.toFixed(3)+' at '+me.a.toFixed(1)+'-'+me.b.toFixed(1)+' | next '+o[0][0]+' '+o[0][1].toFixed(3)+' | rank '+(1+o.filter(q=>q[1]<me.c).length)+' | '+lufs(sg,11025).toFixed(0)+'dB | '+v.k)}catch(e){say(k+' ERR '+f+' '+e)}await W(50)}
 }
-try{await({search,cat,reach,wh,ast,al}[op])();o.textContent='DONE '+out.length}catch(e){o.textContent='ERR '+e}
+try{await({search,cat,reach,wh,ast,al,fact}[op])();o.textContent='DONE '+out.length}catch(e){o.textContent='ERR '+e}
 </script>
