@@ -43,14 +43,25 @@ async function wh(){
    let g=await m.generate({...inp,language:force||e[0][0],task:'transcribe',max_new_tokens:80}),tx=tk.batch_decode(g,{skip_special_tokens:true})[0];
    say(' '+s+'s '+lufs(c,SR).toFixed(0)+'dB '+e.slice(0,3).map(q=>q[0]+Math.round(100*Math.exp(q[1]-mx)/Z)).join(' ')+' :'+tx);await W(5)}}catch(e){say(k+' ERR '+f+' '+e)}}
 }
-/* scan a file every few seconds: language, confidence, text */
+/* scan a file every few seconds: language, confidence, text. The model runs in a worker so the page stays readable */
+function brain(){const w=new Worker(URL.createObjectURL(new Blob([`import * as t from '${TF}';let pr,tk,m,ids,ast={};
+ onmessage=async e=>{const q=e.data;try{
+  if(q.op==='init'){pr=await t.AutoProcessor.from_pretrained(q.id);tk=await t.AutoTokenizer.from_pretrained(q.id);m=await t.WhisperForConditionalGeneration.from_pretrained(q.id,{dtype:{encoder_model:'q8',decoder_model_merged:'q8'}});ids=Object.entries(m.generation_config.lang_to_id).map(([k,v])=>[k.slice(2,-2),v]);return postMessage({n:q.n,r:1})}
+  if(q.op==='ast'){ast.p||=await t.pipeline('audio-classification','Xenova/ast-finetuned-audioset-10-10-0.4593',{dtype:'q8'});return postMessage({n:q.n,r:await ast.p(q.x,{top_k:5})})}
+  let inp=await pr(q.x),o=await m({...inp,decoder_input_ids:new t.Tensor('int64',[50258n],[1,1])}),lg=o.logits.data,e=ids.map(([n,i])=>[n,lg[i]]),mx=Math.max(...e.map(q=>q[1])),Z=e.reduce((a,q)=>a+Math.exp(q[1]-mx),0);e.sort((a,b)=>b[1]-a[1]);let tx='';
+  if(!q.quiet){let g=await m.generate({...inp,language:q.l||e[0][0],task:'transcribe',max_new_tokens:70});tx=tk.batch_decode(g,{skip_special_tokens:true})[0].slice(0,170)}
+  postMessage({n:q.n,r:{e:e.slice(0,2).map(q=>q[0]+Math.round(100*Math.exp(q[1]-mx)/Z)).join(' '),tx}})
+ }catch(er){postMessage({n:q.n,x:String(er)})}}`],{type:'text/javascript'})),{type:'module'}),H={};let n=0;w.onmessage=e=>{let h=H[e.data.n];delete H[e.data.n];e.data.x?h[1](e.data.x):h[0](e.data.r)};return m=>new Promise((a,b)=>{m.n=++n;H[n]=[a,b];w.postMessage(m)})}
 async function scan(){
- let t=await import(TF),id=P.get('m')||'onnx-community/whisper-base',pr=await t.AutoProcessor.from_pretrained(id),tk=await t.AutoTokenizer.from_pretrained(id),m=await t.WhisperForConditionalGeneration.from_pretrained(id,{dtype:{encoder_model:'q8',decoder_model_merged:'q8'}}),ids=Object.entries(m.generation_config.lang_to_id).map(([k,v])=>[k.slice(2,-2),v]);
- let T=P.get('f').split('|'),D=+(P.get('d')||12),st=+(P.get('st')||12),U=await urls(T),force=P.get('l');
- for(const f of T){let v=U[f];if(!v){say('MISSING '+f);continue}try{let x=await pcm(v.u),dur=x.length/SR,a=+(P.get('a')||0),b=Math.min(dur,+(P.get('b')||120));say('## '+f+' | '+dur.toFixed(0)+'s | '+v.k);
-  for(let s=a;s+4<b;s+=st){let c=cut(x,s,s+D),inp=await pr(c),o=await m({...inp,decoder_input_ids:new t.Tensor('int64',[50258n],[1,1])}),lg=o.logits.data,e=ids.map(([n,i])=>[n,lg[i]]),mx=Math.max(...e.map(q=>q[1])),Z=e.reduce((a,q)=>a+Math.exp(q[1]-mx),0);e.sort((a,b)=>b[1]-a[1]);
-   let tx='';if(P.get('tx')!=='0'){let g=await m.generate({...inp,language:force||e[0][0],task:'transcribe',max_new_tokens:70});tx=tk.batch_decode(g,{skip_special_tokens:true})[0].slice(0,170)}
-   say(' '+s+'s '+lufs(c,SR).toFixed(0)+'dB '+e.slice(0,2).map(q=>q[0]+Math.round(100*Math.exp(q[1]-mx)/Z)).join(' ')+' :'+tx);await W(5)}}catch(e){say('ERR '+f+' '+e)}}
+ let B=brain(),D=+(P.get('d')||12),st=+(P.get('st')||12),T=[];await B({op:'init',id:P.get('m')||'onnx-community/whisper-base'});say('model ready');
+ if(P.get('g')){let G=LJ[P.get('g')];for(const k of P.get('k')?P.get('k').split(','):Object.keys(G).slice(+(P.get('o')||0),+(P.get('o')||0)+ +(P.get('n')||99)))for(const f of G[k])T.push([k,f])}else T=P.get('f').split('|').map(f=>['',f]);let U=await urls(T.map(x=>x[1])),force=P.get('l');
+ for(const[k,f]of T){let v=U[f];if(!v){say('MISSING '+f);continue}try{let x=await pcm(v.u),dur=x.length/SR,a=+(P.get('a')||0),b=Math.min(dur,+(P.get('b')||100));say('## '+k+' '+f+' | '+dur.toFixed(0)+'s');
+  for(let s=a;s+5<b;s+=st){let c=cut(x,s,s+D),q=await B({x:c,l:force||(P.get('kl')?k:null),quiet:P.get('tx')==='0'});say(' '+s+'s '+lufs(c,SR).toFixed(0)+'dB '+q.e+' :'+q.tx)}}catch(e){say('ERR '+f+' '+e)}}
+}
+async function snd2(){ /* classify every window given as file~a~b */
+ let B=brain(),G=P.get('g')?LJ[P.get('g')]:P.get('f').split('|').map(z=>{let q=z.split('~');return[q[0],+q[1]||0,+q[2]||0,q[3]||'']}),U=await urls(G.map(x=>x[0]));
+ for(const[f,a,b,an]of G.slice(+(P.get('a')||0),+(P.get('b')||999))){let v=U[f];if(!v){say('MISSING '+f);continue}try{let x=await pcm(v.u),z=b||x.length/SR,step=P.get('st')?+P.get('st'):0,L=step?Array.from({length:Math.ceil((z-a)/step)},(_,i)=>[a+i*step,Math.min(z,a+(i+1)*step)]):[[a,z]];
+  for(const[p,q]of L){let c=cut(x,p,q);if(c.length<4000)continue;let r=await B({op:'ast',x:c});say((an||f.slice(0,46))+' | '+p.toFixed(0)+'-'+q.toFixed(0)+' of '+(x.length/SR).toFixed(0)+'s '+lufs(c,SR).toFixed(0)+'dB | '+r.map(q=>q.label.split(',')[0]+' '+Math.round(q.score*100)).join(', '))}}catch(e){say('ERR '+f+' '+e)}}
 }
 /* mp3 frame table: time -> byte */
 function frames(b){const d=new Uint8Array(b),BR1=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],BR2=[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160],F=[];let i=0,t=0;if(d[0]===73&&d[1]===68&&d[2]===51)i=10+((d[6]&127)<<21|(d[7]&127)<<14|(d[8]&127)<<7|d[9]&127);
@@ -90,5 +101,5 @@ async function al(){
  for(const[k,f]of T){let v=U[f];if(!v){say(k+' MISSING '+f);continue}try{let x=await pcm(v.u,11025),c=chroma(cut(x,0,+(P.get('w')||200),11025)),me=align(R[k],c),o=all.filter(q=>q!==k).map(q=>[q,align(R[q],c).c]).sort((a,b)=>a[1]-b[1]);
   let sg=cut(x,me.a,me.b,11025);say(k+' | '+f.slice(0,60)+' | '+(x.length/11025).toFixed(0)+'s | cost '+me.c.toFixed(3)+' at '+me.a.toFixed(1)+'-'+me.b.toFixed(1)+' | next '+o[0][0]+' '+o[0][1].toFixed(3)+' | rank '+(1+o.filter(q=>q[1]<me.c).length)+' | '+lufs(sg,11025).toFixed(0)+'dB | '+v.k)}catch(e){say(k+' ERR '+f+' '+e)}await W(50)}
 }
-try{await({search,cat,reach,wh,ast,al,fact,scan,part}[op])();o.textContent='DONE '+out.length}catch(e){o.textContent='ERR '+e}
+try{await({search,cat,reach,wh,ast,al,fact,scan,part,snd2}[op])();o.textContent='DONE '+out.length}catch(e){o.textContent='ERR '+e}
 </script>
