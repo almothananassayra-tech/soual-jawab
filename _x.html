@@ -1,0 +1,109 @@
+<meta charset=utf8><meta name=robots content=noindex><title>sound check</title><p id=o>working</p><pre id=r style="font:12px monospace;white-space:pre-wrap"></pre><script type=module>
+const P=new URLSearchParams(location.search),op=P.get('op'),out=[],say=(s)=>{out.push(s);r.textContent=out.join('\n')},W=ms=>new Promise(k=>setTimeout(k,ms));
+const api=async q=>(await fetch('https://commons.wikimedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&'+q)).json();
+const strip=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+async function search(){
+ const n=P.get('n')||8,t=P.get('t')||'audio';
+ for(const q of P.get('q').split('|')){
+  let j=await api('generator=search&gsrnamespace=6&gsrlimit='+n+'&gsrsearch='+encodeURIComponent(q+' filetype:'+t)+'&prop=imageinfo&iiprop=size|extmetadata&iiextmetadatafilter=LicenseShortName');
+  say('# '+q);for(const p of (j.query?.pages||[]).sort((a,b)=>a.index-b.index)){let i=p.imageinfo?.[0]||{};say(p.title.slice(5)+' | '+Math.round(i.duration||0)+'s | '+strip(i.extmetadata?.LicenseShortName?.value))}
+  await W(250)}
+}
+async function cat(){
+ let c=P.get('c'),k='',n=0;do{let j=await api('list=categorymembers&cmtype='+(P.get('t')||'file')+'&cmlimit=500&cmtitle='+encodeURIComponent('Category:'+c)+(k?'&cmcontinue='+encodeURIComponent(k):''));say((j.query?.categorymembers||[]).map(x=>x.title.replace(/^(File|Category):/,'').replace(/^WIKITONGUES- /,'')).join(P.get('s')||'\n'));k=j.continue?.cmcontinue;n++}while(k&&n<6)
+}
+async function reach(){
+ for(const u of ['https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/package.json','https://huggingface.co/Xenova/ast-finetuned-audioset-10-10-0.4593/resolve/main/config.json','https://huggingface.co/onnx-community/whisper-base/resolve/main/config.json','https://tfhub.dev/google/tfjs-model/yamnet/tfjs/1/model.json?tfjs-format=file']){try{let x=await fetch(u);say(x.status+' '+u)}catch(e){say('ERR '+u+' '+e)}}
+}
+
+const LJ=await(await fetch('_l.json')).json(),SR=16000;
+/* any Commons title -> playable address */
+async function urls(T){
+ let M={};for(let i=0;i<T.length;i+=20){let j=await api('prop=videoinfo&viprop=url|size|derivatives|mime&titles='+encodeURIComponent(T.slice(i,i+20).map(t=>'File:'+t).join('|'))),N={};(j.query.normalized||[]).forEach(x=>N[x.to]=x.from);
+ for(const p of j.query.pages){let k=(N[p.title]||p.title).slice(5),v=p.videoinfo?.[0];if(!v){M[k]=null;continue}let D=v.derivatives||[],a=/^video/.test(v.mime)||/webm$/.test(k)?D.filter(d=>/vp9/.test(d.transcodekey||'')).sort((x,y)=>x.width-y.width)[0]||D.filter(d=>/webm/.test(d.type||'')).sort((x,y)=>x.width-y.width)[0]:/mp3$/i.test(k)?null:D.find(d=>/mp3/.test(d.transcodekey||d.type||''));M[k]={u:a?.src||v.url,d:v.duration,k:a?.transcodekey||'orig'}}
+ await W(200)}
+ return M}
+const grab=async u=>{for(let n=0;n<4;n++){let x=await fetch(u);if(x.ok)return x.arrayBuffer();await W(3000*(n+1))}throw'http '+u.slice(-40)};
+async function pcm(u,sr=SR){let b=await grab(u),c=new OfflineAudioContext(1,1,sr),a=await c.decodeAudioData(b),n=a.numberOfChannels,o=new Float32Array(a.length);for(let k=0;k<n;k++){let d=a.getChannelData(k);for(let i=0;i<d.length;i++)o[i]+=d[i]/n}return o}
+/* loudness close to BS.1770 */
+function lufs(x,sr){
+ const bq=(x,b0,b1,b2,a1,a2)=>{let y=new Float32Array(x.length),p=0,q=0,r=0,s=0;for(let i=0;i<x.length;i++){let v=b0*x[i]+b1*p+b2*q-a1*r-a2*s;q=p;p=x[i];s=r;r=v;y[i]=v}return y};
+ let f=(hz,G,Q,hs)=>{let K=Math.tan(Math.PI*hz/sr);if(hs){let V=10**(G/20),Vb=V**.4996667741545416,a=1+K/Q+K*K;return[(V+Vb*K/Q+K*K)/a,2*(K*K-V)/a,(V-Vb*K/Q+K*K)/a,2*(K*K-1)/a,(1-K/Q+K*K)/a]}let a=1+K/Q+K*K;return[1,-2,1,2*(K*K-1)/a,(1-K/Q+K*K)/a]};
+ let y=bq(bq(x,...f(1681.97,3.99984,.7071752,1)),...f(38.135,0,.5003270)),B=Math.floor(sr*.4),H=B>>2,P=[];for(let i=0;i+B<=y.length;i+=H){let e=0;for(let j=i;j<i+B;j++)e+=y[j]*y[j];P.push(e/B)}
+ let g=(t)=>{let L=P.filter(p=>-.691+10*Math.log10(p+1e-12)>t);return L.length?-.691+10*Math.log10(L.reduce((a,b)=>a+b)/L.length):-99},r=g(-70);return g(Math.max(-70,r-10))}
+const peak=x=>{let m=0;for(const v of x)m=Math.max(m,Math.abs(v));return m},cut=(x,a,b,sr=SR)=>x.slice(Math.max(0,Math.floor(a*sr)),Math.min(x.length,Math.floor(b*sr)));
+const TF='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2';
+async function wh(){
+ let t=await import(TF),id=P.get('m')||'onnx-community/whisper-base',pr=await t.AutoProcessor.from_pretrained(id),tk=await t.AutoTokenizer.from_pretrained(id),m=await t.WhisperForConditionalGeneration.from_pretrained(id,{dtype:{encoder_model:'q8',decoder_model_merged:'q8'}}),L2=m.generation_config.lang_to_id,ids=Object.entries(L2).map(([k,v])=>[k.slice(2,-2),v]);
+ let G=LJ[P.get('g')],keys=P.get('k')?P.get('k').split(','):Object.keys(G),D=+(P.get('d')||12),want=keys.flatMap(k=>G[k].map((f,i)=>[k,f,i])).filter(x=>P.get('i')==null||x[2]==P.get('i')),U=await urls(want.map(x=>x[1]));
+ let S=P.get('s')?P.get('s').split(',').map(Number):null,force=P.get('l');
+ for(const[k,f]of want){let v=U[f];if(!v){say(k+' MISSING '+f);continue}try{let x=await pcm(v.u),dur=x.length/SR,st=S||[.2,.45,.7].map(p=>Math.round(dur*p)).filter(s=>s+D<dur);if(!st.length)st=[Math.max(0,(dur-D)/2|0)];
+  say('## '+k+' | '+f+' | '+dur.toFixed(0)+'s | '+v.k);
+  for(const s of st){let c=cut(x,s,s+D),inp=await pr(c),o=await m({...inp,decoder_input_ids:new t.Tensor('int64',[50258n],[1,1])}),lg=o.logits.data,e=ids.map(([n,i])=>[n,lg[i]]),mx=Math.max(...e.map(q=>q[1])),Z=e.reduce((a,q)=>a+Math.exp(q[1]-mx),0);e.sort((a,b)=>b[1]-a[1]);
+   let g=await m.generate({...inp,language:force||e[0][0],task:'transcribe',max_new_tokens:80}),tx=tk.batch_decode(g,{skip_special_tokens:true})[0];
+   say(' '+s+'s '+lufs(c,SR).toFixed(0)+'dB '+e.slice(0,3).map(q=>q[0]+Math.round(100*Math.exp(q[1]-mx)/Z)).join(' ')+' :'+tx);await W(5)}}catch(e){say(k+' ERR '+f+' '+e)}}
+}
+/* scan a file every few seconds: language, confidence, text. The model runs in a worker so the page stays readable */
+function brain(){const w=new Worker(URL.createObjectURL(new Blob([`import * as t from '${TF}';let pr,tk,m,ids,ast={};
+ onmessage=async e=>{const q=e.data;try{
+  if(q.op==='init'){pr=await t.AutoProcessor.from_pretrained(q.id);tk=await t.AutoTokenizer.from_pretrained(q.id);m=await t.WhisperForConditionalGeneration.from_pretrained(q.id,{dtype:{encoder_model:'q8',decoder_model_merged:'q8'}});ids=Object.entries(m.generation_config.lang_to_id).map(([k,v])=>[k.slice(2,-2),v]);return postMessage({n:q.n,r:1})}
+  if(q.op==='ast'){ast.p||=await t.pipeline('audio-classification','Xenova/ast-finetuned-audioset-10-10-0.4593',{dtype:'q8'});return postMessage({n:q.n,r:await ast.p(q.x,{top_k:5})})}
+  let inp=await pr(q.x),o=await m({...inp,decoder_input_ids:new t.Tensor('int64',[50258n],[1,1])}),lg=o.logits.data,e=ids.map(([n,i])=>[n,lg[i]]),mx=Math.max(...e.map(q=>q[1])),Z=e.reduce((a,q)=>a+Math.exp(q[1]-mx),0);e.sort((a,b)=>b[1]-a[1]);let tx='';
+  if(!q.quiet){let g=await m.generate({...inp,language:q.l||e[0][0],task:'transcribe',max_new_tokens:70});tx=tk.batch_decode(g,{skip_special_tokens:true})[0].slice(0,170)}
+  postMessage({n:q.n,r:{e:e.slice(0,2).map(q=>q[0]+Math.round(100*Math.exp(q[1]-mx)/Z)).join(' '),tx}})
+ }catch(er){postMessage({n:q.n,x:String(er)})}}`],{type:'text/javascript'})),{type:'module'}),H={};let n=0;w.onmessage=e=>{let h=H[e.data.n];delete H[e.data.n];e.data.x?h[1](e.data.x):h[0](e.data.r)};return m=>new Promise((a,b)=>{m.n=++n;H[n]=[a,b];w.postMessage(m)})}
+async function scan(){
+ let B=brain(),D=+(P.get('d')||12),st=+(P.get('st')||12),T=[];await B({op:'init',id:P.get('m')||'onnx-community/whisper-base'});say('model ready');
+ if(P.get('g')){let G=LJ[P.get('g')];for(const k of P.get('k')?P.get('k').split(','):Object.keys(G).slice(+(P.get('o')||0),+(P.get('o')||0)+ +(P.get('n')||99)))for(const f of G[k])T.push([k,f])}else T=P.get('f').split('|').map(f=>['',f]);let U=await urls(T.map(x=>x[1])),force=P.get('l');
+ for(const[k,f]of T){let v=U[f];if(!v){say('MISSING '+f);continue}try{let x=await pcm(v.u),dur=x.length/SR,a=+(P.get('a')||0),b=Math.min(dur,+(P.get('b')||100));say('## '+k+' '+f+' | '+dur.toFixed(0)+'s');
+  for(let s=a;s+5<b;s+=st){let c=cut(x,s,s+D),q=await B({x:c,l:force||(P.get('kl')?k:null),quiet:P.get('tx')==='0'});say(' '+s+'s '+lufs(c,SR).toFixed(0)+'dB '+q.e+' :'+q.tx)}}catch(e){say('ERR '+f+' '+e)}}
+}
+async function snd2(){ /* classify every window given as file~a~b */
+ let B=brain(),G=P.get('g')?LJ[P.get('g')]:P.get('f').split('|').map(z=>{let q=z.split('~');return[q[0],+q[1]||0,+q[2]||0,q[3]||'']}),U=await urls(G.map(x=>x[0]));
+ for(const[f,a,b,an]of G.slice(+(P.get('a')||0),+(P.get('b')||999))){let v=U[f];if(!v){say('MISSING '+f);continue}try{let x=await pcm(v.u),z=b||x.length/SR,step=P.get('st')?+P.get('st'):0,L=step?Array.from({length:Math.ceil((z-a)/step)},(_,i)=>[a+i*step,Math.min(z,a+(i+1)*step)]):[[a,z]];
+  for(const[p,q]of L){let c=cut(x,p,q);if(c.length<4000)continue;let r=await B({op:'ast',x:c});say((an||f.slice(0,46))+' | '+p.toFixed(0)+'-'+q.toFixed(0)+' of '+(x.length/SR).toFixed(0)+'s '+lufs(c,SR).toFixed(0)+'dB | '+r.map(q=>q.label.split(',')[0]+' '+Math.round(q.score*100)).join(', '))}}catch(e){say('ERR '+f+' '+e)}}
+}
+/* mp3 frame table: time -> byte */
+function frames(b){const d=new Uint8Array(b),BR1=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],BR2=[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160],F=[];let i=0,t=0;if(d[0]===73&&d[1]===68&&d[2]===51)i=10+((d[6]&127)<<21|(d[7]&127)<<14|(d[8]&127)<<7|d[9]&127);
+ while(i+4<d.length){if(d[i]!==255||(d[i+1]&0xe0)!==0xe0){i++;continue}let v=d[i+1]>>3&3,l=d[i+1]>>1&3,bi=d[i+2]>>4,si=d[i+2]>>2&3;if(v===1||l!==1||bi===0||bi===15||si===3){i++;continue}let sr=[44100,48000,32000][si]/(v===3?1:v===2?2:4),br=(v===3?BR1:BR2)[bi]*1000,n=Math.floor((v===3?144:72)*br/sr)+(d[i+2]>>1&1);F.push([t,i]);t+=(v===3?1152:576)/sr;i+=n}
+ F.push([t,d.length]);return F}
+const bytes=(F,a,b)=>{let x=F.findLast(f=>f[0]<=Math.max(0,a-.12))||F[0],y=F.find(f=>f[0]>=b+.1)||F.at(-1);return[x[1],y[1],x[0]]};
+/* final cut list: tag|file|from|dur -> byte range, offset, loudness */
+async function cutl(){
+ const G=LJ[P.get('g')].slice(+(P.get('a')||0),+(P.get('b')||999)),U=await urls(G.map(x=>x[1]));
+ for(const[t,f,a,d]of G){let v=U[f];if(!v){say(t+' MISSING '+f);continue}try{let u=v.u.split('?')[0],b=await grab(u);
+  if(/webm$|ogv$/.test(u)){let c=new OfflineAudioContext(1,1,SR),w=await c.decodeAudioData(b),x=w.getChannelData(0);say(t+'|v|'+lufs(cut(x,a,a+d),SR).toFixed(1)+'|'+w.duration.toFixed(1)+'|'+u.split('/').slice(-1)[0]);continue}
+  let F=frames(b),D=F.at(-1)[0],[p,q,o]=bytes(F,a,Math.min(a+d,D)),c=new OfflineAudioContext(1,1,44100),w=await c.decodeAudioData(b.slice(p,q)),x=w.getChannelData(0);
+  say(t+'|'+p+'|'+q+'|'+(a-o).toFixed(2)+'|'+Math.min(d,D-a).toFixed(1)+'|'+lufs(cut(x,a-o,a-o+d,44100),44100).toFixed(0)+'|'+w.duration.toFixed(1)+(/transcoded/.test(u)?'':'|orig'))}catch(e){say(t+' ERR '+f+' '+e)}await W(120)}
+}
+async function fact(){
+ const L=await(await fetch('_f.json')).json(),T=[...new Set(L.map(x=>x[1]))],D={};for(let i=0;i<T.length;i+=8){let b=T.slice(i,i+8),j=await(await fetch('https://en.wikipedia.org/w/api.php?origin=*&action=query&format=json&formatversion=2&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent(b.join('|')))).json(),m={};for(const k of['normalized','redirects'])(j.query[k]||[]).forEach(x=>m[x.from]=x.to);for(const t of b){let u=t;for(let n=0;n<4&&m[u];n++)u=m[u];D[t]=j.query.pages.find(p=>p.title===u)?.revisions?.[0].slots.main.content||''}await W(300)}
+ let ok=0;for(const[q,t,R]of L){let w=D[t];if(!w){say('NOPAGE '+q+' '+t);continue}let hit=R.filter(r=>new RegExp(r,'is').test(w));if(hit.length<R.length)say((hit.length?'PART ':'MISS ')+q+' '+t+' missing: '+R.filter(r=>!hit.includes(r)).join(' , '));else ok++}say('OK '+ok+' of '+L.length)
+}
+async function ast(){
+ let t=await import(TF),p=await t.pipeline('audio-classification','Xenova/ast-finetuned-audioset-10-10-0.4593',{dtype:'q8'}),G=LJ[P.get('g')||'snd'],a=+(P.get('a')||0),b=+(P.get('b')||999),L=G.slice(a,b),U=await urls(L.map(x=>x[0]));
+ for(const[f,s,e,an]of L){let v=U[f];if(!v){say('MISSING '+f);continue}try{let x=await pcm(v.u),c=cut(x,s,e),r=await p(c,{top_k:4});say(an+' | '+f.slice(0,40)+' | '+lufs(c,SR).toFixed(0)+'dB pk'+peak(c).toFixed(2)+' '+(x.length/SR).toFixed(1)+'s | '+r.map(q=>q.label.split(',')[0]+' '+Math.round(q.score*100)).join(', '))}catch(er){say('ERR '+f+' '+er)}await W(150)}
+}
+/* melody check: compare the real recording with the written tune, any key and tempo */
+function chroma(x,sr=11025){
+ const N=4096,H=1102,w=Float32Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/N)),out=[],bin=[];for(let k=0;k<N/2;k++){let f=k*sr/N;bin.push(f<90||f>2100?-1:((Math.round(12*Math.log2(f/440))%12)+12)%12)}
+ const re=new Float32Array(N),im=new Float32Array(N),rev=new Uint16Array(N);for(let i=0;i<N;i++){let r=0;for(let b=0;b<12;b++)r|=((i>>b)&1)<<(11-b);rev[i]=r}
+ for(let s=0;s+N<=x.length;s+=H){for(let i=0;i<N;i++){re[rev[i]]=x[s+i]*w[i];im[i]=0}im.fill(0);
+  for(let L=2;L<=N;L*=2){let a=-2*Math.PI/L;for(let j=0;j<L/2;j++){let c=Math.cos(a*j),d=Math.sin(a*j);for(let i=j;i<N;i+=L){let q=i+L/2,tr=re[q]*c-im[q]*d,ti=re[q]*d+im[q]*c;re[q]=re[i]-tr;im[q]=im[i]-ti;re[i]+=tr;im[i]+=ti}}}
+  let c=new Float32Array(12);for(let k=1;k<N/2;k++)if(bin[k]>=0)c[bin[k]]+=Math.log1p(50*Math.hypot(re[k],im[k])/N*4);let mn=Math.min(...c);let z=0;for(let i=0;i<12;i++){c[i]=(c[i]-mn)**2;z+=c[i]*c[i]}z=Math.sqrt(z)||1;for(let i=0;i<12;i++)c[i]/=z;out.push(c)}
+ return out}
+function align(r,t){
+ let best={c:9};for(let k=0;k<12;k++){let n=r.length,m=t.length,INF=1e9,p1=new Float32Array(m).fill(INF),p2=new Float32Array(m).fill(INF),s1=new Int32Array(m),s2=new Int32Array(m);
+  const d=(i,j)=>{let a=r[i],b=t[j],s=0;for(let q=0;q<12;q++)s+=a[q]*b[(q+k)%12];return 1-s};
+  for(let j=0;j<m;j++){p1[j]=d(0,j);s1[j]=j}
+  for(let i=1;i<n;i++){let c=new Float32Array(m).fill(INF),s=new Int32Array(m);for(let j=1;j<m;j++){let a=p1[j-1],q=s1[j-1];if(j>1&&p1[j-2]<a){a=p1[j-2];q=s1[j-2]}if(i>1&&p2[j-1]<a){a=p2[j-1];q=s2[j-1]}if(a<INF){c[j]=a+d(i,j);s[j]=q}}p2=p1;s2=s1;p1=c;s1=s}
+  for(let j=0;j<m;j++)if(p1[j]/n<best.c)best={c:p1[j]/n,a:s1[j]/10,b:j/10,k}}
+ return best}
+async function al(){
+ let G=LJ.mel,all=Object.keys(G),R={};for(const k of all)R[k]=chroma(await pcm('_ref/m_'+k+'.mp3',11025)).filter((_,i)=>1);
+ let keys=P.get('k')?P.get('k').split(','):all,T=keys.flatMap(k=>G[k].map(f=>[k,f])),U=await urls(T.map(x=>x[1]));
+ for(const[k,f]of T){let v=U[f];if(!v){say(k+' MISSING '+f);continue}try{let x=await pcm(v.u,11025),FR=+(P.get('fr')||0),c=chroma(cut(x,FR,FR+ +(P.get('w')||200),11025)),me=align(R[k],c),o=all.filter(q=>q!==k&&q!=='wedding'&&q!=='funeral').map(q=>[q,align(R[q],c).c]).sort((a,b)=>a[1]-b[1]);
+  me.a+=FR;me.b+=FR;let sg=cut(x,me.a,me.b,11025);say(k+' | '+f.slice(0,60)+' | '+(x.length/11025).toFixed(0)+'s | cost '+me.c.toFixed(3)+' at '+me.a.toFixed(1)+'-'+me.b.toFixed(1)+' | next '+o[0][0]+' '+o[0][1].toFixed(3)+' | rank '+(1+o.filter(q=>q[1]<me.c).length)+' | '+lufs(sg,11025).toFixed(0)+'dB | '+v.k)}catch(e){say(k+' ERR '+f+' '+e)}await W(50)}
+}
+try{await({search,cat,reach,wh,ast,al,fact,scan,cutl,snd2}[op])();o.textContent='DONE '+out.length}catch(e){o.textContent='ERR '+e}
+</script>
