@@ -10,4 +10,4 @@ const sl=t=>new Promise(r=>setTimeout(r,t));
   for(const[z,P]of R){let F=P.filter(p=>{let d=p.imageinfo[0].duration;return d>4&&p.imageinfo[0].height>=240}).slice(0,k);F.forEach((p,j)=>{let id=z*k+j,ii=p.imageinfo[0];if(ids.length){if(ids.includes(id))out.push(id+'~'+p.title.slice(5)+'~'+Math.round(ii.duration)+'~'+ii.height);return}C.push([id,ii.thumburl,Q[z].slice(0,17)+' '+Math.round(ii.duration)+'s'])})}}
  let x=g.getContext('2d');x.font='10px sans-serif';
  for(let i=0;i<C.length;i+=5){await Promise.all(C.slice(i,i+5).map(async([id,u,l],j)=>{let w=i+j,X0=w%12*105,Y0=Math.floor(w/12)*110;x.fillStyle='#000';x.fillText(id+' '+l,X0,Y0+104);for(let t=0;t<5;t++){try{let r=await fetch(u);if(!r.ok)throw 0;let im=await createImageBitmap(await r.blob()),f=Math.min(103/im.width,92/im.height);x.drawImage(im,X0,Y0,im.width*f,im.height*f);return}catch(e){await sl(1200*(t+1))}}}))}
- s.textContent='DONE '+out.join('\n')+'\nEND})()</script>
+ s.textContent='DONE '+out.join('\n')+'\nEND'})()</script>
