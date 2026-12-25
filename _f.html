@@ -1,3 +1,5 @@
-<!doctype html><meta charset=utf8><style>body{margin:4px;font:10px sans-serif}#g{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}video{width:100%;height:92px;background:#222;object-fit:contain}</style><pre id=s>wait</pre><div id=g aria-hidden=true></div><script>
-const q=new URLSearchParams(location.search),u=q.get('u'),T=q.get('t').split(',').map(Number);
-let n=0;for(const t of T){let d=document.createElement('div'),v=document.createElement('video');v.muted=true;v.preload='auto';v.src=u+'#t='+t;v.currentTime=t;v.onseeked=()=>{if(!v.k){v.k=1;if(++n===T.length)s.textContent='DONE'}};d.append(v,t+'s');g.append(d)}setTimeout(()=>s.textContent+=' DONE',25000)</script>
+<!doctype html><meta charset=utf8><style>body{margin:4px}video{width:0;height:0}</style><pre id=s>wait</pre><canvas id=g width=1260 height=900></canvas><script>
+const q=new URLSearchParams(location.search),U=q.getAll('u'),T=q.getAll('t'),x=g.getContext('2d');x.font='11px sans-serif';let w=0;
+(async()=>{for(let k=0;k<U.length;k++){let v=document.createElement('video');v.muted=true;v.crossOrigin='anonymous';v.preload='auto';v.src=U[k];document.body.append(v);await new Promise(r=>{v.onloadedmetadata=r;v.onerror=()=>{x.fillText('ERR '+k,0,20+k*20);r()};setTimeout(r,9000)});
+for(const t of T[k].split(',').map(Number)){await new Promise(r=>{v.onseeked=r;v.currentTime=t;setTimeout(r,6000)});let X=w%9*139,Y=Math.floor(w/9)*96;try{x.drawImage(v,X,Y,137,80)}catch(e){}x.fillStyle='#000';x.fillText(k+': '+t+'s',X,Y+91);w++}v.removeAttribute('src');v.load()}
+s.textContent='DONE END'})()</script>
